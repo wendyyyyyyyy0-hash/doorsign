@@ -1,0 +1,6 @@
+{
+  "session": "S03",
+  "recorded_at": "2026-08-18T06:13:52.861056+00:00",
+  "evidence": "npm run lint clean (fixed postcss anonymous-default-export warning); npm run build succeeded (static /, dynamic /api/health,/api/history,/api/ingest,/api/latest); production server on :3100: GET /api/health -> {ok:true,database:ok,now:...} with PostgreSQL up, no secrets in response; GET /api/latest -> ok:true with null readings (honest empty state); GET / -> HTTP 200 rendering 'Thermal Disturbance Dashboard'; responsive layout via md: grid breakpoints for narrow viewport",
+  "required_tag": "session/S03"
+}
