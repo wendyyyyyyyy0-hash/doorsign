@@ -1,0 +1,5 @@
+---
+description: DoorSign BigBang mandatory workflow and architecture
+alwaysApply: true
+---
+Read AGENTS.md and TASKS.md before implementation. Work one session at a time. Use the repository prompt via `python3 tools/session.py next --emit-prompt`. Every completed session requires validation, TASKS evidence, a Git commit, and `session/SXX` tag. Preserve the fixed dual ESP32-C3 topology and Vercel/PostgreSQL architecture.

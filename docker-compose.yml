@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: doorsign
+      POSTGRES_PASSWORD: doorsign
+      POSTGRES_DB: doorsign
+    ports:
+      - "5432:5432"
+    volumes:
+      - doorsign_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U doorsign -d doorsign"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  doorsign_pgdata:

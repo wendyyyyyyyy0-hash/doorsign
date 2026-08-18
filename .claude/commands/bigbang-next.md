@@ -1,0 +1,1 @@
+Read `CLAUDE.md`, `TASKS.md`, and `RUN_AI_FROM_REPOSITORY.md`. Run `python3 tools/session.py next --emit-prompt`, then execute exactly the emitted session. Do not advance until its acceptance criteria pass, evidence is recorded, and the required Git checkpoint/tag exists.

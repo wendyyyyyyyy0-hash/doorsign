@@ -1,0 +1,43 @@
+# TASKS - DoorSign BigBang Session Ledger
+
+This file is the required human-readable state ledger. `.bigbang/state.json` and `.bigbang/evidence/` support automation, but this file remains the session checklist visible to the student and mentor.
+
+## Status meanings
+
+- `[ ] PENDING` - not started.
+- `[-] IN_PROGRESS` - current session; may be safely paused.
+- `[x] DONE` - acceptance criteria passed and evidence recorded. The session is not fully checkpointed until the corresponding Git tag exists.
+- `[!] BLOCKED` - cannot continue without an explicit dependency.
+
+| Session | Status | Scope | Required Git tag | Evidence |
+|---|---|---|---|---|
+| S01 | [-] IN_PROGRESS | Repository, Arduino IDE, environment, and workflow bootstrap | `session/S01` | - |
+| S02 | [ ] PENDING | PostgreSQL schema and ingestion data contract | `session/S02` | - |
+| S03 | [ ] PENDING | Next.js/Tailwind dashboard shell and local health checks | `session/S03` | - |
+| S04 | [ ] PENDING | Secure idempotent ingestion API | `session/S04` | - |
+| S05 | [ ] PENDING | Indoor Node A Arduino IDE standalone hardware bring-up | `session/S05` | - |
+| S06 | [ ] PENDING | Outdoor Node B Arduino IDE standalone hardware bring-up | `session/S06` | - |
+| S07 | [ ] PENDING | Node A first-boot SoftAP provisioning, NTP, and API upload | `session/S07` | - |
+| S08 | [ ] PENDING | Node B first-boot SoftAP provisioning and dual-node API upload | `session/S08` | - |
+| S09 | [ ] PENDING | Dual-node registry, online/offline health, and clock quality | `session/S09` | - |
+| S10 | [ ] PENDING | Door-event extraction and indoor/outdoor time pairing | `session/S10` | - |
+| S11 | [ ] PENDING | Live dashboard status cards and near-real-time refresh | `session/S11` | - |
+| S12 | [ ] PENDING | Historical charts, filters, and experiment views | `session/S12` | - |
+| S13 | [ ] PENDING | Physics metrics: Delta T, thermal disturbance, and recovery windows | `session/S13` | - |
+| S14 | [ ] PENDING | Controlled experiment protocol and dataset capture workflow | `session/S14` | - |
+| S15 | [ ] PENDING | Python model fitting, residuals, and uncertainty outputs | `session/S15` | - |
+| S16 | [ ] PENDING | Reliability hardening: retry buffer, validation, and fault handling | `session/S16` | - |
+| S17 | [ ] PENDING | Vercel + managed PostgreSQL production readiness | `session/S17` | - |
+| S18 | [ ] PENDING | End-to-end validation, research deliverables, and final demo | `session/S18` | - |
+
+## Mandatory checkpoint rule
+
+For every session `SXX`:
+
+```bash
+python3 tools/session.py complete SXX --evidence "what passed"
+bash tools/checkpoint.sh SXX "SXX: session-specific summary"
+git tag --list "session/SXX"
+```
+
+The next session must not begin if the previous session is marked DONE but its Git tag is missing.
