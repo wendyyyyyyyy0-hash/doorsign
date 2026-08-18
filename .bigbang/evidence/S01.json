@@ -1,0 +1,6 @@
+{
+  "session": "S01",
+  "recorded_at": "2026-08-18T05:59:44.066232+00:00",
+  "evidence": "validate_repo.py passed; docker compose config OK (colima + docker 29.5.2, compose 5.5.0, postgres-only service); .env.local created with random dev DEVICE_INGEST_KEY and confirmed git-ignored; no secrets tracked; git repo initialized on main; Arduino IDE 2.x present with esp32 3.3.11 board package and Adafruit BME280 2.3.0 + Unified Sensor 1.1.15 + BusIO 1.17.4 libraries installed; Serial_QuickTest_C3.ino openable; no PlatformIO artifacts; hardware upload deferred (no board connected, optional in S01)",
+  "required_tag": "session/S01"
+}
