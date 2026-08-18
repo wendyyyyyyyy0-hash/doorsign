@@ -1,0 +1,6 @@
+{
+  "session": "S04",
+  "recorded_at": "2026-08-18T06:17:01.444791+00:00",
+  "evidence": "ingest curl matrix 10/10 PASS: missing/wrong key -> 401 (timing-safe compare, placeholder key rejected), invalid json / range-invalid / INDOOR-without-door -> 400, Node A+B valid -> 200, duplicate repost -> 200 duplicate:true with row count 2 (no dupes), oversized body -> 413 (8KB bound); lint+build clean",
+  "required_tag": "session/S04"
+}
