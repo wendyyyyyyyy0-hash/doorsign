@@ -1,0 +1,6 @@
+{
+  "session": "S02",
+  "recorded_at": "2026-08-18T06:06:55.948739+00:00",
+  "evidence": "npm run db:migrate run twice successfully (IF NOT EXISTS idempotent); psql inspection confirmed unique (device_id,boot_id,seq) 23505, role/door checks 23514, seq>=0, captured_at nullable + received_at default now(), time indexes for pairing; new scripts/validate_contract.mjs: 20/20 PASS covering valid A/B payloads, role/door rejections at zod and DB layers, duplicate retry identity, range and charset rejects; DATA_CONTRACT.md documents field rules and validation commands",
+  "required_tag": "session/S02"
+}

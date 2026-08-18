@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "db:migrate": "node scripts/migrate.mjs",
+    "validate:contract": "node scripts/validate_contract.mjs",
     "validate:repo": "python3 tools/validate_repo.py"
   },
   "dependencies": {
