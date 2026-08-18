@@ -1,0 +1,53 @@
+T=24.81 C RH=51.47 % P=1007.27 hPa Door=OPEN transitions=20
+T=24.81 C RH=51.43 % P=1007.27 hPa Door=OPEN transitions=20
+T=24.82 C RH=51.42 % P=1007.26 hPa Door=OPEN transitions=20
+T=24.81 C RH=51.41 % P=1007.24 hPa Door=OPEN transitions=20
+T=24.81 C RH=51.44 % P=1007.26 hPa Door=OPEN transitions=20
+T=24.81 C RH=51.59 % P=1007.25 hPa Door=OPEN transitions=20
+T=24.81 C RH=52.02 % P=1007.28 hPa Door=OPEN transitions=20
+T=24.81 C RH=52.11 % P=1007.30 hPa Door=OPEN transitions=20
+MC-38 transition #21 -> CLOSED
+T=24.82 C RH=52.07 % P=1007.27 hPa Door=CLOSED transitions=21
+T=24.83 C RH=51.91 % P=1007.26 hPa Door=CLOSED transitions=21
+T=24.83 C RH=51.70 % P=1007.23 hPa Door=CLOSED transitions=21
+T=24.83 C RH=51.75 % P=1007.25 hPa Door=CLOSED transitions=21
+MC-38 transition #22 -> OPEN
+T=24.83 C RH=52.17 % P=1007.28 hPa Door=OPEN transitions=22
+T=24.82 C RH=51.75 % P=1007.25 hPa Door=OPEN transitions=22
+MC-38 transition #23 -> CLOSED
+T=24.83 C RH=51.62 % P=1007.24 hPa Door=CLOSED transitions=23
+T=24.82 C RH=51.57 % P=1007.25 hPa Door=CLOSED transitions=23
+MC-38 transition #24 -> OPEN
+T=24.83 C RH=51.69 % P=1007.23 hPa Door=OPEN transitions=24
+T=24.83 C RH=51.70 % P=1007.22 hPa Door=OPEN transitions=24
+MC-38 transition #25 -> CLOSED
+T=24.84 C RH=51.59 % P=1007.25 hPa Door=CLOSED transitions=25
+T=24.84 C RH=51.42 % P=1007.26 hPa Door=CLOSED transitions=25
+MC-38 transition #26 -> OPEN
+T=24.83 C RH=51.33 % P=1007.23 hPa Door=OPEN transitions=26
+T=24.83 C RH=51.28 % P=1007.23 hPa Door=OPEN transitions=26
+T=24.83 C RH=51.21 % P=1007.26 hPa Door=OPEN transitions=26
+MC-38 transition #27 -> CLOSED
+T=24.84 C RH=51.26 % P=1007.26 hPa Door=CLOSED transitions=27
+T=24.83 C RH=51.27 % P=1007.27 hPa Door=CLOSED transitions=27
+MC-38 transition #28 -> OPEN
+T=24.83 C RH=51.23 % P=1007.26 hPa Door=OPEN transitions=28
+T=24.83 C RH=51.49 % P=1007.24 hPa Door=OPEN transitions=28
+MC-38 transition #29 -> CLOSED
+T=24.83 C RH=52.11 % P=1007.27 hPa Door=CLOSED transitions=29
+T=24.83 C RH=52.21 % P=1007.25 hPa Door=CLOSED transitions=29
+MC-38 transition #30 -> OPEN
+T=24.83 C RH=51.84 % P=1007.28 hPa Door=OPEN transitions=30
+T=24.83 C RH=51.53 % P=1007.25 hPa Door=OPEN transitions=30
+T=24.83 C RH=51.75 % P=1007.26 hPa Door=OPEN transitions=30
+T=24.83 C RH=52.40 % P=1007.25 hPa Door=OPEN transitions=30
+T=24.83 C RH=52.22 % P=1007.25 hPa Door=OPEN transitions=30
+MC-38 transition #31 -> CLOSED
+T=24.84 C RH=52.19 % P=1007.25 hPa Door=CLOSED transitions=31
+T=24.85 C RH=52.01 % P=1007.27 hPa Door=CLOSED transitions=31
+MC-38 transition #32 -> OPEN
+T=24.84 C RH=51.71 % P=1007.28 hPa Door=OPEN transitions=32
+T=24.85 C RH=51.56 % P=1007.25 hPa Door=OPEN transitions=32
+MC-38 transition #33 -> CLOSED
+T=24.86 C RH=51.42 % P=1007.25 hPa Door=CLOSED transitions=33
+T=24.86 C RH=51.28 % P=1007.27 hPa Door=CLOSED transitions=33

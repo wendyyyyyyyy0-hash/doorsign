@@ -1,0 +1,6 @@
+{
+  "session": "S05",
+  "recorded_at": "2026-08-18T07:07:08.612452+00:00",
+  "evidence": "Arduino IDE 2.x Verify+Upload OK on ESP32C3 Dev Module via CH9102 bridge port /dev/cu.usbmodem5C380194751 (requires USB CDC On Boot: Disabled - board USB is UART bridge, not native USB); Serial Monitor 115200 showed BME280 detected at 0x76; CLI captures in .bigbang/evidence/S05/: plausible T=24.4-24.9C RH=51-53% P=1007.1-1007.3hPa; 33 debounced MC-38 transitions alternating OPEN/CLOSED with zero chatter (user fixed one wiring issue mid-session, then clean runs); no firmware changes required",
+  "required_tag": "session/S05"
+}
