@@ -1,0 +1,6 @@
+{
+  "session": "S06",
+  "recorded_at": "2026-08-20T08:00:56.756186+00:00",
+  "evidence": "Arduino IDE 2.x Verify+Upload OK for NodeB_QuickTest on ESP32C3 Dev Module via CH9102 bridge port /dev/cu.usbmodem5C380186241 (USB CDC On Boot: Disabled); Serial Monitor 115200 showed BME280 detected at 0x76 on its own I2C bus (SDA GPIO4/SCL GPIO5); CLI capture .bigbang/evidence/S06/serial_capture.txt: 125 consecutive 1Hz readings over 125s, T=24.39-24.48C RH=50.69-50.81% P=1005.31-1005.37hPa, stable with no gaps; no 0x77 workaround needed, no firmware changes",
+  "required_tag": "session/S06"
+}

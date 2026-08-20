@@ -11,3 +11,4 @@ __pycache__/
 firmware/arduino-ide/**/secrets.h
 analysis/output/
 data/private/
+setup_*.zsh
