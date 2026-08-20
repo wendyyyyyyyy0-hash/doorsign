@@ -1,0 +1,68 @@
+T=28.93 C RH=40.66 % P=1005.14 hPa WiFi=SETUP_AP
+T=28.96 C RH=40.64 % P=1005.16 hPa WiFi=SETUP_AP
+T=29.03 C RH=40.58 % P=1005.19 hPa WiFi=SETUP_AP
+T=29.11 C RH=40.49 % P=1005.17 hPa WiFi=SETUP_AP
+T=29.15 C RH=40.41 % P=1005.16 hPa WiFi=SETUP_AP
+T=29.13 C RH=40.38 % P=1005.20 hPa WiFi=SETUP_AP
+T=29.06 C RH=40.48 % P=1005.20 hPa WiFi=SETUP_AP
+T=29.00 C RH=40.55 % P=1005.16 hPa WiFi=SETUP_AP
+T=29.03 C RH=40.53 % P=1005.16 hPa WiFi=SETUP_AP
+T=29.08 C RH=40.46 % P=1005.16 hPa WiFi=SETUP_AP
+T=29.15 C RH=40.35 % P=1005.19 hPa WiFi=SETUP_AP
+T=29.14 C RH=40.33 % P=1005.15 hPa WiFi=SETUP_AP
+T=29.13 C RH=40.34 % P=1005.16 hPa WiFi=SETUP_AP
+Restarting with newly saved Wi-Fi credentials...
+
+DoorSign Node B - Outdoor ESP32-C3 - Arduino IDE
+BME280 detected at 0x76.
+Saved Wi-Fi found for SSID '<redacted>'. Starting non-blocking station connection...
+Wi-Fi connected. IP=192.168.210.133 RSSI=-50
+Starting UTC time synchronization with NTP.
+T=29.09 C RH=40.35 % P=1005.20 hPa WiFi=CONNECTED
+POST seq=0 status=200
+{"ok":true,"duplicate":false,"reading_id":"352","received_at":"2026-08-20T08:55:17.282Z"}
+T=29.08 C RH=40.40 % P=1005.19 hPa WiFi=CONNECTED
+POST seq=1 status=200
+{"ok":true,"duplicate":false,"reading_id":"353","received_at":"2026-08-20T08:55:21.823Z"}
+T=29.02 C RH=40.47 % P=1005.16 hPa WiFi=CONNECTED
+POST seq=2 status=200
+{"ok":true,"duplicate":false,"reading_id":"354","received_at":"2026-08-20T08:55:26.833Z"}
+T=29.01 C RH=40.51 % P=1005.16 hPa WiFi=CONNECTED
+POST seq=3 status=200
+{"ok":true,"duplicate":false,"reading_id":"355","received_at":"2026-08-20T08:55:31.970Z"}
+T=29.01 C RH=40.53 % P=1005.11 hPa WiFi=CONNECTED
+POST seq=4 status=200
+{"ok":true,"duplicate":false,"reading_id":"356","received_at":"2026-08-20T08:55:36.881Z"}
+T=29.03 C RH=40.51 % P=1005.17 hPa WiFi=CONNECTED
+POST seq=5 status=200
+{"ok":true,"duplicate":false,"reading_id":"357","received_at":"2026-08-20T08:55:41.905Z"}
+T=28.99 C RH=40.55 % P=1005.15 hPa WiFi=CONNECTED
+POST seq=6 status=200
+{"ok":true,"duplicate":false,"reading_id":"358","received_at":"2026-08-20T08:55:46.851Z"}
+T=29.03 C RH=40.50 % P=1005.17 hPa WiFi=CONNECTED
+POST seq=7 status=200
+{"ok":true,"duplicate":false,"reading_id":"359","received_at":"2026-08-20T08:55:51.882Z"}
+T=28.99 C RH=40.55 % P=1005.14 hPa WiFi=CONNECTED
+POST seq=8 status=200
+{"ok":true,"duplicate":false,"reading_id":"360","received_at":"2026-08-20T08:55:56.830Z"}
+T=28.99 C RH=40.58 % P=1005.20 hPa WiFi=CONNECTED
+POST seq=9 status=200
+{"ok":true,"duplicate":false,"reading_id":"361","received_at":"2026-08-20T08:56:01.909Z"}
+T=29.03 C RH=40.54 % P=1005.17 hPa WiFi=CONNECTED
+POST seq=10 status=200
+{"ok":true,"duplicate":false,"reading_id":"362","received_at":"2026-08-20T08:56:06.902Z"}
+T=29.12 C RH=40.41 % P=1005.15 hPa WiFi=CONNECTED
+POST seq=11 status=200
+{"ok":true,"duplicate":false,"reading_id":"363","received_at":"2026-08-20T08:56:11.849Z"}
+T=29.16 C RH=40.30 % P=1005.17 hPa WiFi=CONNECTED
+POST seq=12 status=200
+{"ok":true,"duplicate":false,"reading_id":"364","received_at":"2026-08-20T08:56:16.877Z"}
+T=29.18 C RH=40.26 % P=1005.16 hPa WiFi=CONNECTED
+POST seq=13 status=200
+{"ok":true,"duplicate":false,"reading_id":"365","received_at":"2026-08-20T08:56:21.890Z"}
+T=29.23 C RH=40.19 % P=1005.18 hPa WiFi=CONNECTED
+POST seq=14 status=200
+{"ok":true,"duplicate":false,"reading_id":"366","received_at":"2026-08-20T08:56:26.816Z"}
+T=29.21 C RH=40.18 % P=1005.18 hPa WiFi=CONNECTED
+POST seq=15 status=200
+{"ok":true,"duplicate":false,"reading_id":"367","received_at":"2026-08-20T08:56:31.984Z"}

@@ -4,10 +4,20 @@
 Usage: serial_capture.py PORT BAUD DURATION_S OUTFILE
 """
 import os
+import re
 import select
 import sys
 import termios
 import time
+
+SSID_RE = re.compile(rb"SSID '[^']+'")
+
+def redact(data: bytes) -> bytes:
+    # Firmware prints e.g. "Saved Wi-Fi found for SSID '<real network>'".
+    # Quoted SSIDs are redacted so evidence logs never leak real network names.
+    # UTF-8 multibyte sequences never contain the ASCII quote byte, so byte-level
+    # substitution is safe. Unquoted "Setup SSID: DoorSign-A-XXXXXX" is kept.
+    return SSID_RE.sub(b"SSID '<redacted>'", data)
 
 def main() -> int:
     if len(sys.argv) != 5:
@@ -47,41 +57,41 @@ def main() -> int:
         os.close(fd)
         return 1
 
-    total = 0
+    data = b""
     deadline = time.monotonic() + duration_s
     fd_ok = True
-    with open(outfile, "wb") as f:
-        while time.monotonic() < deadline:
-            if not fd_ok:
-                try:
-                    fd = os.open(port, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
-                    termios.tcsetattr(fd, termios.TCSANOW, attrs)
-                    fd_ok = True
-                except OSError:
-                    time.sleep(0.5)
-                    continue
-            r, _, _ = select.select([fd], [], [], 0.5)
-            if r:
-                try:
-                    chunk = os.read(fd, 4096)
-                except (BlockingIOError, OSError) as e:
-                    if isinstance(e, OSError) and not isinstance(e, BlockingIOError):
-                        try:
-                            os.close(fd)
-                        except OSError:
-                            pass
-                        fd_ok = False
-                    continue
-                if chunk:
-                    f.write(chunk)
-                    f.flush()
-                    total += len(chunk)
+    while time.monotonic() < deadline:
+        if not fd_ok:
+            try:
+                fd = os.open(port, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
+                termios.tcsetattr(fd, termios.TCSANOW, attrs)
+                fd_ok = True
+            except OSError:
+                time.sleep(0.5)
+                continue
+        r, _, _ = select.select([fd], [], [], 0.5)
+        if r:
+            try:
+                chunk = os.read(fd, 4096)
+            except (BlockingIOError, OSError) as e:
+                if isinstance(e, OSError) and not isinstance(e, BlockingIOError):
+                    try:
+                        os.close(fd)
+                    except OSError:
+                        pass
+                    fd_ok = False
+                continue
+            if chunk:
+                data += chunk
     try:
         os.close(fd)
     except OSError:
         pass
-    print(f"captured {total} bytes -> {outfile}")
-    return 0 if total > 0 else 1
+    data = redact(data)
+    with open(outfile, "wb") as f:
+        f.write(data)
+    print(f"captured {len(data)} bytes -> {outfile}")
+    return 0 if len(data) > 0 else 1
 
 if __name__ == "__main__":
     sys.exit(main())

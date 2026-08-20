@@ -1,0 +1,7 @@
+T=28.63 C RH=41.26 % P=1005.25 hPa WiFi=CONNECTED
+POST seq=59 status=200
+{"ok":true,"duplicate":false,"reading_id":"429","received_at":"2026-08-20T09:00:11.889Z"}
+T=28.63 C RH=41.29 % P=1005.22 hPa WiFi=CONNECTED
+POST seq=60 status=200
+{"ok":true,"duplicate":false,"reading_id":"431","received_at":"2026-08-20T09:00:16.944Z"}
+Çç÷÷JcókãkÏëãÛSïg[Sïg[SïgÛSïg[SïoÛSïo[Sïo[SïoÛSïg[SïgÛSï×
