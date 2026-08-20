@@ -1,0 +1,24 @@
+T=24.73 C RH=51.46 % P=1005.65 hPa Door=OPEN WiFi=CONNECTED
+POST seq=10 status=200
+{"ok":true,"duplicate":false,"reading_id":"100","received_at":"2026-08-20T08:23:05.289Z"}
+T=24.71 C RH=51.39 % P=1005.61 hPa Door=OPEN WiFi=CONNECTED
+POST seq=11 status=200
+{"ok":true,"duplicate":false,"reading_id":"101","received_at":"2026-08-20T08:23:10.342Z"}
+T=24.71 C RH=51.33 % P=1005.60 hPa Door=OPEN WiFi=CONNECTED
+POST seq=12 status=200
+{"ok":true,"duplicate":false,"reading_id":"102","received_at":"2026-08-20T08:23:15.174Z"}
+T=24.70 C RH=51.34 % P=1005.59 hPa Door=OPEN WiFi=CONNECTED
+POST seq=13 status=200
+{"ok":true,"duplicate":false,"reading_id":"103","received_at":"2026-08-20T08:23:20.179Z"}
+T=24.68 C RH=51.31 % P=1005.62 hPa Door=OPEN WiFi=CONNECTED
+POST seq=14 status=200
+{"ok":true,"duplicate":false,"reading_id":"104","received_at":"2026-08-20T08:23:25.263Z"}
+T=24.70 C RH=51.30 % P=1005.63 hPa Door=OPEN WiFi=CONNECTED
+POST seq=15 status=200
+{"ok":true,"duplicate":false,"reading_id":"105","received_at":"2026-08-20T08:23:30.295Z"}
+T=24.70 C RH=51.28 % P=1005.61 hPa Door=OPEN WiFi=CONNECTED
+POST seq=16 status=200
+{"ok":true,"duplicate":false,"reading_id":"106","received_at":"2026-08-20T08:23:35.600Z"}
+T=24.72 C RH=51.28 % P=1005.61 hPa Door=OPEN WiFi=CONNECTED
+POST seq=17 status=200
+{"ok":true,"duplicate":false,"reading_id":"107","received_at":"2026-08-20T08:23:40.323Z"}

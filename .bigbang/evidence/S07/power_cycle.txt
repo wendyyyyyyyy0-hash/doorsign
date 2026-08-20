@@ -1,0 +1,7 @@
+T=24.65 C RH=51.26 % P=1005.62 hPa Door=OPEN WiFi=CONNECTED
+POST seq=33 status=200
+{"ok":true,"duplicate":false,"reading_id":"123","received_at":"2026-08-20T08:25:00.590Z"}
+T=24.60 C RH=51.29 % P=1005.61 hPa Door=OPEN WiFi=CONNECTED
+POST seq=34 status=200
+{"ok":true,"duplicate":false,"reading_id":"124","received_at":"2026-08-20T08:25:05.316Z"}
+Çg÷wJcskckOkã[Skg[Skg[Skg[SkgÛSko[Sko[Sko[Sko[Skg[Skg[Sk×[SkW

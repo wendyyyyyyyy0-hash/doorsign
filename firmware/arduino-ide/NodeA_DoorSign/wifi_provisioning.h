@@ -275,6 +275,10 @@ class DoorSignWiFiProvisioner {
     const IPAddress subnet(255, 255, 255, 0);
 
     WiFi.mode(WIFI_AP_STA);
+    // ESP32-C3 Wi-Fi modem sleep racing SoftAP client traffic can crash the
+    // closed-source driver (esf_buf_recycle / ieee80211_decap). Keep the radio
+    // awake while the setup portal is serving. Defaults return after restart.
+    WiFi.setSleep(false);
     WiFi.softAPConfig(apIp, gateway, subnet);
     if (!WiFi.softAP(apSsid_.c_str(), apPassword_)) {
       Serial.println("ERROR: could not start DoorSign setup SoftAP.");

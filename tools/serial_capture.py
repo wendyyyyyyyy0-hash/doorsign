@@ -19,7 +19,17 @@ def main() -> int:
         print(f"unsupported baud {baud_s}")
         return 2
 
-    fd = os.open(port, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
+    fd = -1
+    attrs = None
+    open_deadline = time.monotonic() + duration_s
+    while fd < 0 and time.monotonic() < open_deadline:
+        try:
+            fd = os.open(port, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
+        except OSError:
+            time.sleep(0.5)
+    if fd < 0:
+        print(f"device {port} never appeared")
+        return 1
     try:
         attrs = termios.tcgetattr(fd)
         iflag, oflag, cflag, lflag, ispeed, ospeed, cc = attrs
@@ -39,19 +49,37 @@ def main() -> int:
 
     total = 0
     deadline = time.monotonic() + duration_s
+    fd_ok = True
     with open(outfile, "wb") as f:
         while time.monotonic() < deadline:
+            if not fd_ok:
+                try:
+                    fd = os.open(port, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
+                    termios.tcsetattr(fd, termios.TCSANOW, attrs)
+                    fd_ok = True
+                except OSError:
+                    time.sleep(0.5)
+                    continue
             r, _, _ = select.select([fd], [], [], 0.5)
             if r:
                 try:
                     chunk = os.read(fd, 4096)
-                except BlockingIOError:
+                except (BlockingIOError, OSError) as e:
+                    if isinstance(e, OSError) and not isinstance(e, BlockingIOError):
+                        try:
+                            os.close(fd)
+                        except OSError:
+                            pass
+                        fd_ok = False
                     continue
                 if chunk:
                     f.write(chunk)
                     f.flush()
                     total += len(chunk)
-    os.close(fd)
+    try:
+        os.close(fd)
+    except OSError:
+        pass
     print(f"captured {total} bytes -> {outfile}")
     return 0 if total > 0 else 1
 

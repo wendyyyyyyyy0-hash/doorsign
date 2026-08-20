@@ -1,0 +1,19 @@
+T=23.91 C RH=53.39 % P=1005.75 hPa Door=OPEN WiFi=SETUP_AP
+T=23.89 C RH=53.46 % P=1005.73 hPa Door=OPEN WiFi=SETUP_AP
+T=23.87 C RH=53.62 % P=1005.75 hPa Door=OPEN WiFi=SETUP_AP
+T=23.91 C RH=54.00 % P=1005.76 hPa Door=OPEN WiFi=SETUP_AP
+
+DoorSign Node A - Indoor ESP32-C3 - Arduino IDE
+BME280 detected at 0x76.
+No saved Wi-Fi credentials. First-boot setup portal required.
+
+=== DoorSign local Wi-Fi provisioning ===
+Setup SSID: DoorSign-A-01CC9C
+Setup password: doorsign-setup
+Portal: http://192.168.4.1/
+If the captive page does not open automatically, browse to that address.
+========================================
+T=24.00 C RH=54.04 % P=1005.73 hPa Door=OPEN WiFi=SETUP_AP
+T=24.04 C RH=54.11 % P=1005.71 hPa Door=OPEN WiFi=SETUP_AP
+T=24.08 C RH=53.58 % P=1005.73 hPa Door=OPEN WiFi=SETUP_AP
+T=24.13 C RH=53.24 % P=1005.78 hPa Door=OPEN WiFi=SETUP_AP

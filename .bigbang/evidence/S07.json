@@ -1,0 +1,6 @@
+{
+  "session": "S07",
+  "recorded_at": "2026-08-20T08:34:50.580677+00:00",
+  "evidence": "Arduino IDE Verify+Upload OK (twice: original + patched). First-boot SoftAP DoorSign-A-01CC9C with portal 192.168.4.1 captured; provisioning via portal stored creds in NVS; station connect RSSI -41..-56; power-cycle persistence proven across 5 boots with fresh boot_id each and seq restart; WIFI_RESET over serial cleared NVS and returned portal; clean reprovision after fix; NTP UTC captured_at within 0.7s of received_at; 190+ stored samples incl. OPEN/CLOSED door-state rows, zero duplicate-identity violations; git grep shows no real Wi-Fi SSID/password committed. One vendor Wi-Fi driver crash (esf_buf_recycle/ieee80211_decap, decoded via addr2line against build ELF) during first portal save was mitigated with WiFi.setSleep(false) while portal active in both NodeA/NodeB wifi_provisioning.h; reprovision after fix ran clean. Evidence logs in .bigbang/evidence/S07/",
+  "required_tag": "session/S07"
+}

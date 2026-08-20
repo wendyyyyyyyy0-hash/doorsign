@@ -1,0 +1,47 @@
+T=24.45 C RH=52.18 % P=1005.69 hPa Door=OPEN WiFi=SETUP_AP
+T=24.45 C RH=51.81 % P=1005.69 hPa Door=OPEN WiFi=SETUP_AP
+T=24.46 C RH=52.03 % P=1005.69 hPa Door=OPEN WiFi=SETUP_AP
+T=24.45 C RH=52.90 % P=1005.70 hPa Door=OPEN WiFi=SETUP_AP
+T=24.46 C RH=52.64 % P=1005.74 hPa Door=OPEN WiFi=SETUP_AP
+T=24.44 C RH=51.79 % P=1005.71 hPa Door=OPEN WiFi=SETUP_AP
+T=24.42 C RH=51.62 % P=1005.71 hPa Door=OPEN WiFi=SETUP_AP
+T=24.37 C RH=51.64 % P=1005.69 hPa Door=OPEN WiFi=SETUP_AP
+T=24.36 C RH=52.92 % P=1005.70 hPa Door=OPEN WiFi=SETUP_AP
+T=24.37 C RH=52.33 % P=1005.71 hPa Door=OPEN WiFi=SETUP_AP
+T=24.35 C RH=51.85 % P=1005.72 hPa Door=OPEN WiFi=SETUP_AP
+T=24.32 C RH=51.87 % P=1005.69 hPa Door=OPEN WiFi=SETUP_AP
+T=24.34 C RH=51.78 % P=1005.71 hPa Door=OPEN WiFi=SETUP_AP
+T=24.29 C RH=51.76 % P=1005.67 hPa Door=OPEN WiFi=SETUP_AP
+T=24.29 C RH=51.73 % P=1005.71 hPa Door=OPEN WiFi=SETUP_AP
+T=24.26 C RH=51.76 % P=1005.66 hPa Door=OPEN WiFi=SETUP_AP
+Restarting with newly saved Wi-Fi credentials...
+
+DoorSign Node A - Indoor ESP32-C3 - Arduino IDE
+BME280 detected at 0x76.
+Saved Wi-Fi found for SSID '<redacted>'. Starting non-blocking station connection...
+Wi-Fi connected. IP=192.168.210.132 RSSI=-41
+Starting UTC time synchronization with NTP.
+T=24.26 C RH=51.87 % P=1005.65 hPa Door=OPEN WiFi=CONNECTED
+POST seq=0 status=200
+{"ok":true,"duplicate":false,"reading_id":"193","received_at":"2026-08-20T08:33:26.809Z"}
+T=24.24 C RH=51.83 % P=1005.69 hPa Door=OPEN WiFi=CONNECTED
+POST seq=1 status=200
+{"ok":true,"duplicate":false,"reading_id":"194","received_at":"2026-08-20T08:33:31.507Z"}
+T=24.20 C RH=51.86 % P=1005.72 hPa Door=OPEN WiFi=CONNECTED
+POST seq=2 status=200
+{"ok":true,"duplicate":false,"reading_id":"195","received_at":"2026-08-20T08:33:36.799Z"}
+T=24.20 C RH=51.89 % P=1005.69 hPa Door=OPEN WiFi=CONNECTED
+POST seq=3 status=200
+{"ok":true,"duplicate":false,"reading_id":"196","received_at":"2026-08-20T08:33:41.444Z"}
+T=24.21 C RH=52.01 % P=1005.72 hPa Door=OPEN WiFi=CONNECTED
+POST seq=4 status=200
+{"ok":true,"duplicate":false,"reading_id":"197","received_at":"2026-08-20T08:33:46.633Z"}
+T=24.22 C RH=52.57 % P=1005.66 hPa Door=OPEN WiFi=CONNECTED
+POST seq=5 status=200
+{"ok":true,"duplicate":false,"reading_id":"198","received_at":"2026-08-20T08:33:51.716Z"}
+T=24.23 C RH=52.16 % P=1005.70 hPa Door=OPEN WiFi=CONNECTED
+POST seq=6 status=200
+{"ok":true,"duplicate":false,"reading_id":"199","received_at":"2026-08-20T08:33:56.469Z"}
+T=24.24 C RH=52.40 % P=1005.68 hPa Door=OPEN WiFi=CONNECTED
+POST seq=7 status=200
+{"ok":true,"duplicate":false,"reading_id":"200","received_at":"2026-08-20T08:34:01.504Z"}
