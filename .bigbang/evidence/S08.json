@@ -1,0 +1,6 @@
+{
+  "session": "S08",
+  "recorded_at": "2026-08-20T09:31:10.816276+00:00",
+  "evidence": "Arduino IDE 2.x Verify+Upload OK for NodeB_DoorSign (includes global setSleep fix). First-boot SoftAP DoorSign-B-01CC9C banner captured (distinguishable from Node A prefix); portal provisioning via 192.168.4.1 stored creds in NVS; station connect IP .133 RSSI -49/-50; NTP sync; POSTs 200. Power-cycle NVS reconnect proven (new boot_id a848df2b, seq restart, no re-provisioning). 5-minute dual-node soak: 13 rows/min each node at 5s cadence, interleaved indoor-a/outdoor-b rows, neither blocked; 100+ valid Node B samples while Node A continued. WIFI_RESET over serial cleared NVS -> portal returned -> clean reprovision. Repo secret scan clean: real SSID purged from history (filter-branch + tag rewrite, verified via git log -S across all refs) and serial_capture.py now auto-redacts quoted SSIDs. Known issue documented: one vendor Wi-Fi driver crash (lmacTxDone/lmac_record_txtime TX path) on Node B during station operation; auto-reboot recovered, idempotent ingest prevented data loss; deferred to S16 hardening.",
+  "required_tag": "session/S08"
+}

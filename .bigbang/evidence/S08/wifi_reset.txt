@@ -1,0 +1,19 @@
+W[Sз[SязлSязлSяз[Sяз[Sяз[SязлSяз[Sяз[Sяз[Sяз[SязлSяз[SязлSяз[Sяз[SязлSяз[Sяз[SязлSяз[SязлSяз[SязлSяз[Sяз[SязлSяз[SязлSяплSяп[Sяп[SяплSяп[SяплSяп[Sяп[Sяп[SяплSяплSяп[SяплSяплSяплSяплSяп[Sяп[Sяп[Sяп[SяплSяплSяплSяп[Sяп[Sяп[Sяп[Sяп[Sяп[SяплSяп[SяплSяп[SяплSяп[SяSaved Wi-Fi credentials cleared from NVS.
+
+DoorSign Node B - Outdoor ESP32-C3 - Arduino IDE
+BME280 detected at 0x76.
+No saved Wi-Fi credentials. First-boot setup portal required.
+
+=== DoorSign local Wi-Fi provisioning ===
+Setup SSID: DoorSign-B-01CC9C
+Setup password: doorsign-setup
+Portal: http://192.168.4.1/
+If the captive page does not open automatically, browse to that address.
+========================================
+T=23.33 C RH=54.00 % P=1005.36 hPa WiFi=SETUP_AP
+T=23.34 C RH=54.02 % P=1005.41 hPa WiFi=SETUP_AP
+T=23.32 C RH=54.04 % P=1005.41 hPa WiFi=SETUP_AP
+T=23.28 C RH=54.11 % P=1005.42 hPa WiFi=SETUP_AP
+T=23.29 C RH=54.13 % P=1005.40 hPa WiFi=SETUP_AP
+T=23.31 C RH=54.10 % P=1005.43 hPa WiFi=SETUP_AP
+T=23.32 C RH=54.07 % P=1005.41 hPa WiFi=SETUP_AP

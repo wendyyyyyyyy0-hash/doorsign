@@ -1,7 +1,7 @@
 {
   "project": "DoorSign",
-  "current_session": "S08",
-  "status": "IN_PROGRESS",
+  "current_session": null,
+  "status": "READY",
   "pause_note": null,
-  "updated_at": "2026-08-20T08:46:04.300003+00:00"
+  "updated_at": "2026-08-20T09:31:10.817084+00:00"
 }
