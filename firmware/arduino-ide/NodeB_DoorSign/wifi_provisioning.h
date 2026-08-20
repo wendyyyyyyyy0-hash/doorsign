@@ -28,6 +28,12 @@ class DoorSignWiFiProvisioner {
   bool begin(uint32_t stationBootTimeoutMs = 12000) {
     WiFi.persistent(false);
     WiFi.setAutoReconnect(true);
+    // ESP32-C3 Wi-Fi modem sleep can race the closed-source driver's RX paths
+    // (esf_buf_recycle / ieee80211_decap / hostap_input) in both AP and STA
+    // modes, causing Load access faults. These nodes are USB powered, so keep
+    // the radio awake globally: first-boot portal, station operation, and the
+    // recovery portal all run with sleep disabled.
+    WiFi.setSleep(false);
     loadCredentials();
 
     if (savedSsid_.length() == 0) {
@@ -275,10 +281,6 @@ class DoorSignWiFiProvisioner {
     const IPAddress subnet(255, 255, 255, 0);
 
     WiFi.mode(WIFI_AP_STA);
-    // ESP32-C3 Wi-Fi modem sleep racing SoftAP client traffic can crash the
-    // closed-source driver (esf_buf_recycle / ieee80211_decap). Keep the radio
-    // awake while the setup portal is serving. Defaults return after restart.
-    WiFi.setSleep(false);
     WiFi.softAPConfig(apIp, gateway, subnet);
     if (!WiFi.softAP(apSsid_.c_str(), apPassword_)) {
       Serial.println("ERROR: could not start DoorSign setup SoftAP.");
