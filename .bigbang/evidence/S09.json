@@ -1,0 +1,6 @@
+{
+  "session": "S09",
+  "recorded_at": "2026-08-25T05:20:41.386584+00:00",
+  "evidence": "devices registry table (migration 002) with expected indoor-a/outdoor-b; lib/health.ts pure classifiers (ONLINE<=60s, STALE<=15min, OFFLINE beyond, UNSEEN never-seen; env-tunable) + clockQuality (missing captured_at -> NTP warning, >10s capture/receive skew warning); /api/latest now returns per-device role-specific status, last_seen, seconds_since_seen, RSSI, ntp_synced, clock_skew_s, clock_warning - all derived from DB timestamps, no process memory; dashboard shows status badges, last-seen, RSSI, clock warnings and UNSEEN empty state; test_health.mjs 20/20 PASS incl. controlled simulations via temporary registry devices (1h-old->OFFLINE, 120s->STALE, no-NTP->ONLINE+warning, 60s-skew->warning) with full cleanup; real-world: both physical nodes truthfully reported OFFLINE (5 days stale) with last_seen/RSSI/skew intact; lint+build clean",
+  "required_tag": "session/S09"
+}
