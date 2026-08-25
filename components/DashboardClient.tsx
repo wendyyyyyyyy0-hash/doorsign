@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import HistoryView from "./HistoryView";
 
 type Reading = {
   device_id: string;
@@ -77,7 +78,7 @@ export default function DashboardClient() {
   const [events, setEvents] = useState<DoorEvent[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [lastUpdateMs, setLastUpdateMs] = useState<number | null>(null);
-  const [clientNow, setClientNow] = useState<number>(Date.now());
+  const [clientNow, setClientNow] = useState(0);
   const intervalMs = Number(process.env.NEXT_PUBLIC_POLL_INTERVAL_MS ?? 5000);
 
   useEffect(() => {
@@ -111,7 +112,7 @@ export default function DashboardClient() {
     return () => { mounted = false; window.clearInterval(id); };
   }, [intervalMs]);
 
-  const secondsSinceUpdate = lastUpdateMs === null ? null : Math.max(0, (clientNow - lastUpdateMs) / 1000);
+  const secondsSinceUpdate = lastUpdateMs === null || clientNow === 0 ? null : Math.max(0, (clientNow - lastUpdateMs) / 1000);
 
   const risk = useMemo(() => {
     if (!data?.indoor || !data.outdoor) return "WAITING";
@@ -218,7 +219,9 @@ export default function DashboardClient() {
         </Card>
       </div>
 
-      <div className="mt-6 text-sm text-zinc-500">Historical plots and model overlays arrive in later BigBang sessions.</div>
+      <HistoryView />
+
+      <div className="mt-6 text-sm text-zinc-500">Model overlays and experiment views arrive in later BigBang sessions.</div>
     </main>
   );
 }

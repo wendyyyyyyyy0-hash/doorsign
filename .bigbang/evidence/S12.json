@@ -1,0 +1,6 @@
+{
+  "session": "S12",
+  "recorded_at": "2026-08-25T06:00:29.853526+00:00",
+  "evidence": "HistoryView + dependency-free SVG HistoryChart added to dashboard: T_in/T_out lines + toggleable Delta T series with units on axes, door-open bands from extractDoorEvents, hover crosshair readout, 15min/1h/24h range filters, refresh, CSV export hook; per-pixel min-max bucketing with explicit disclosure note (amplitude-preserving, raw via CSV); /api/history extended with since/until absolute windows, server-side pairing via pairReadings (delta_t + skew + unpaired counts), door events, sample_counts, truncated flag (25000-row limit). test_history.mjs 19/19 PASS: absolute-window row counts/spot values match direct SQL on real Aug-20 data (1149 rows), delta spot check = T_in - T_out, door events identical to local recomputation (24), 15min empty on old data, synthetic 15/60min boundary inclusion, ongoing-event extraction, CSV headers/counts/values/content-type/disposition/truncation flag; lint+build clean",
+  "required_tag": "session/S12"
+}

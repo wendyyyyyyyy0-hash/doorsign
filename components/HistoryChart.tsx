@@ -1,0 +1,182 @@
+"use client";
+
+import { useMemo, useState } from "react";
+
+export type Series = {
+  name: string;
+  color: string;
+  points: { t: number; v: number }[];
+};
+
+export type EventBand = {
+  openedAt: number;
+  closedAt: number | null;
+  startUnknown: boolean;
+  endTruncated: boolean;
+};
+
+type Props = {
+  series: Series[];
+  events: EventBand[];
+  yLabel: string;
+  height?: number;
+  bucketNote?: string;
+};
+
+const PADDING = { top: 16, right: 16, bottom: 36, left: 56 };
+const VIEW_W = 960;
+
+export default function HistoryChart({ series, events, yLabel, height = 320, bucketNote }: Props) {
+  const [hover, setHover] = useState<{ x: number; items: { name: string; v: number }[]; t: number } | null>(null);
+  const viewH = height;
+
+  const { xMin, xMax, yMin, yMax } = useMemo(() => {
+    const all = series.flatMap((s) => s.points);
+    const xs = all.map((p) => p.t);
+    const vs = all.map((p) => p.v);
+    const evXs = events.flatMap((e) => [e.openedAt, e.closedAt ?? e.openedAt]);
+    const xMin = Math.min(...xs, ...evXs);
+    const xMax = Math.max(...xs, ...evXs, xMin + 1);
+    let yMin = Math.min(...vs);
+    let yMax = Math.max(...vs);
+    if (!Number.isFinite(yMin) || !Number.isFinite(yMax)) { yMin = 0; yMax = 1; }
+    if (yMax - yMin < 0.5) { yMin -= 0.25; yMax += 0.25; }
+    const pad = (yMax - yMin) * 0.08;
+    return { xMin, xMax, yMin: yMin - pad, yMax: yMax + pad };
+  }, [series, events]);
+
+  const innerW = VIEW_W - PADDING.left - PADDING.right;
+  const innerH = viewH - PADDING.top - PADDING.bottom;
+  const toX = (t: number) => PADDING.left + ((t - xMin) / (xMax - xMin)) * innerW;
+  const toY = (v: number) => PADDING.top + innerH - ((v - yMin) / (yMax - yMin)) * innerH;
+
+  // Per-pixel-column min/max bucketing: preserves amplitude of short events.
+  const bucketed = useMemo(() => {
+    return series.map((s) => {
+      if (s.points.length <= innerW) return { ...s, buckets: s.points.map((p) => ({ min: p.v, max: p.v, t: p.t })) };
+      const buckets: { min: number; max: number; t: number }[] = [];
+      for (const p of s.points) {
+        const idx = Math.min(innerW - 1, Math.max(0, Math.floor(((p.t - xMin) / (xMax - xMin)) * innerW)));
+        if (!buckets[idx]) buckets[idx] = { min: p.v, max: p.v, t: p.t };
+        else {
+          buckets[idx].min = Math.min(buckets[idx].min, p.v);
+          buckets[idx].max = Math.max(buckets[idx].max, p.v);
+        }
+      }
+      return { ...s, buckets: buckets.filter(Boolean) };
+    });
+  }, [series, xMin, xMax, innerW]);
+
+  const yTicks = useMemo(() => {
+    const ticks: number[] = [];
+    const steps = 5;
+    for (let i = 0; i <= steps; i++) ticks.push(yMin + ((yMax - yMin) * i) / steps);
+    return ticks;
+  }, [yMin, yMax]);
+
+  const xTicks = useMemo(() => {
+    const ticks: { t: number; label: string }[] = [];
+    const steps = 6;
+    for (let i = 0; i <= steps; i++) {
+      const t = xMin + ((xMax - xMin) * i) / steps;
+      ticks.push({ t, label: new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+    }
+    return ticks;
+  }, [xMin, xMax]);
+
+  const onMove = (e: React.MouseEvent<SVGSVGElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = ((e.clientX - rect.left) / rect.width) * VIEW_W;
+    const t = xMin + ((px - PADDING.left) / innerW) * (xMax - xMin);
+    const items = series
+      .map((s) => {
+        let best: { t: number; v: number } | null = null;
+        for (const p of s.points) {
+          if (!best || Math.abs(p.t - t) < Math.abs(best.t - t)) best = p;
+        }
+        return best ? { name: s.name, v: best.v } : null;
+      })
+      .filter(Boolean) as { name: string; v: number }[];
+    if (items.length) setHover({ x: px, items, t });
+    else setHover(null);
+  };
+
+  if (series.every((s) => s.points.length === 0)) {
+    return (
+      <div className="flex h-40 items-center justify-center rounded-xl border border-dashed border-zinc-300 text-sm text-zinc-500 dark:border-zinc-700">
+        No samples in this range.
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <svg
+        viewBox={`0 0 ${VIEW_W} ${viewH}`}
+        className="w-full touch-none"
+        role="img"
+        aria-label={`Chart: ${series.map((s) => s.name).join(", ")} over time`}
+        onMouseMove={onMove}
+        onMouseLeave={() => setHover(null)}
+      >
+        {/* door-open bands */}
+        {events.map((e, i) => {
+          const x1 = toX(e.openedAt);
+          const x2 = toX(e.closedAt ?? xMax);
+          return (
+            <rect key={i} x={x1} y={PADDING.top} width={Math.max(1, x2 - x1)} height={innerH} fill="rgba(245, 158, 11, 0.18)" data-open-band={i} />
+          );
+        })}
+
+        {yTicks.map((v, i) => (
+          <g key={i}>
+            <line x1={PADDING.left} x2={VIEW_W - PADDING.right} y1={toY(v)} y2={toY(v)} stroke="currentColor" className="text-zinc-200 dark:text-zinc-800" strokeWidth={1} />
+            <text x={PADDING.left - 8} y={toY(v) + 4} textAnchor="end" className="fill-zinc-500 text-[11px]">{v.toFixed(1)}</text>
+          </g>
+        ))}
+        {xTicks.map((tk, i) => (
+          <text key={i} x={toX(tk.t)} y={viewH - 12} textAnchor="middle" className="fill-zinc-500 text-[11px]">{tk.label}</text>
+        ))}
+        <text x={12} y={PADDING.top + 4} className="fill-zinc-500 text-[11px]">{yLabel}</text>
+
+        {bucketed.map((s) => {
+          if (s.buckets.length === 0) return null;
+          const d = s.buckets
+            .map((b, i) => {
+              const x = toX(b.t);
+              const yMinPx = toY(b.max);
+              const yMaxPx = toY(b.min);
+              return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${yMinPx.toFixed(1)}${yMaxPx !== yMinPx ? ` L${x.toFixed(1)},${yMaxPx.toFixed(1)}` : ""}`;
+            })
+            .join(" ");
+          return <path key={s.name} d={d} fill="none" stroke={s.color} strokeWidth={1.5} strokeLinejoin="round" />;
+        })}
+
+        {hover && (
+          <line x1={hover.x} x2={hover.x} y1={PADDING.top} y2={PADDING.top + innerH} stroke="currentColor" className="text-zinc-400" strokeWidth={1} strokeDasharray="4 3" />
+        )}
+      </svg>
+
+      <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400">
+        {series.map((s) => (
+          <span key={s.name} className="flex items-center gap-1.5">
+            <span className="inline-block h-0.5 w-4" style={{ background: s.color }} />
+            {s.name}
+          </span>
+        ))}
+        <span className="flex items-center gap-1.5">
+          <span className="inline-block h-3 w-4 rounded-sm" style={{ background: "rgba(245, 158, 11, 0.35)" }} />
+          door open
+        </span>
+        {hover && (
+          <span className="font-mono">
+            {new Date(hover.t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+            {" · "}
+            {hover.items.map((it) => `${it.name} ${it.v.toFixed(2)}`).join(" · ")}
+          </span>
+        )}
+      </div>
+      {bucketNote && <p className="mt-1 text-xs text-zinc-500">{bucketNote}</p>}
+    </div>
+  );
+}
