@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import HistoryView from "./HistoryView";
 import PhysicsMetricsView from "./PhysicsMetricsView";
+import ExperimentsView from "./ExperimentsView";
 
 type Reading = {
   device_id: string;
@@ -221,6 +222,7 @@ export default function DashboardClient() {
       </div>
 
       <PhysicsMetricsView />
+      <ExperimentsView />
       <HistoryView />
 
       <div className="mt-6 text-sm text-zinc-500">Model overlays and experiment views arrive in later BigBang sessions.</div>
