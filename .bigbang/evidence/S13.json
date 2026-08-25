@@ -1,0 +1,6 @@
+{
+  "session": "S13",
+  "recorded_at": "2026-08-25T06:15:40.825443+00:00",
+  "evidence": "lib/physics.ts computeEventMetrics with documented definitions: constant pre-event baseline (mean of [opened-120s, opened) samples, null when empty), peak amplitude, D_T via trapezoidal integration of |T_in-baseline| in \u00b0C\u00b7s over [opened_at, min(closed+900s, window end)] (>=2 samples required), recovery time = first post-close sample within 10% of peak amplitude (relative criterion, parameterized, unreached reported not hidden); GET /api/metrics returns per-event metrics + parameters; PhysicsMetricsView dashboard card with units and parameter disclosure; docs/PHYSICS_METRICS.md binding definitions. test_physics.mjs 16/16 PASS: hand-calculated synthetic cases (baseline 20.000, peak 4.000, D_T 3400 \u00b0C\u00b7s, recovery 70s via exponential decay, missing-baseline nulls, ongoing event, <2 samples), API on real data (24 events, 21 computable), and web-vs-Python cross-check using analysis/thermal_disturbance.py on an exported real event (371.747 vs 372.035 \u00b0C\u00b7s, within 0.5 tolerance); .venv created with numpy 2.0.2/pandas 2.3.3 for the offline reference (scipy deferred to S15 per Python 3.12 plan); lint+build clean",
+  "required_tag": "session/S13"
+}

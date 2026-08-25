@@ -13,6 +13,7 @@
     "test:events": "node scripts/test_events.mjs",
     "test:dashboard": "node scripts/test_dashboard.mjs",
     "test:history": "node scripts/test_history.mjs",
+    "test:physics": "node scripts/test_physics.mjs",
     "validate:repo": "python3 tools/validate_repo.py"
   },
   "dependencies": {
