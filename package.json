@@ -11,6 +11,7 @@
     "validate:contract": "node scripts/validate_contract.mjs",
     "test:health": "node scripts/test_health.mjs",
     "test:events": "node scripts/test_events.mjs",
+    "test:dashboard": "node scripts/test_dashboard.mjs",
     "validate:repo": "python3 tools/validate_repo.py"
   },
   "dependencies": {

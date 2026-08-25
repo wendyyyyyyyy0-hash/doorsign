@@ -27,6 +27,14 @@ type NodeHealth = {
   clock_warning: string | null;
 };
 
+type DoorEvent = {
+  opened_at: string;
+  closed_at: string | null;
+  duration_s: number | null;
+  start_unknown: boolean;
+  end_truncated: boolean;
+};
+
 type Latest = {
   ok: boolean;
   now: string;
@@ -56,22 +64,44 @@ function formatLastSeen(seconds: number | null): string {
   if (seconds === null) return "never";
   if (seconds < 60) return `${Math.round(seconds)} s ago`;
   if (seconds < 3600) return `${Math.round(seconds / 60)} min ago`;
-  return `${Math.round(seconds / 3600)} h ago`;
+  if (seconds < 86400) return `${Math.round(seconds / 3600)} h ago`;
+  return `${Math.round(seconds / 86400)} d ago`;
+}
+
+function formatEventTime(iso: string): string {
+  return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 }
 
 export default function DashboardClient() {
   const [data, setData] = useState<Latest | null>(null);
+  const [events, setEvents] = useState<DoorEvent[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [lastUpdateMs, setLastUpdateMs] = useState<number | null>(null);
+  const [clientNow, setClientNow] = useState<number>(Date.now());
   const intervalMs = Number(process.env.NEXT_PUBLIC_POLL_INTERVAL_MS ?? 5000);
+
+  useEffect(() => {
+    const tick = window.setInterval(() => setClientNow(Date.now()), 1000);
+    return () => window.clearInterval(tick);
+  }, []);
 
   useEffect(() => {
     let mounted = true;
     async function load() {
       try {
-        const res = await fetch("/api/latest", { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = (await res.json()) as Latest;
-        if (mounted) { setData(json); setError(null); }
+        const [latestRes, eventsRes] = await Promise.all([
+          fetch("/api/latest", { cache: "no-store" }),
+          fetch("/api/events?minutes=1440", { cache: "no-store" }),
+        ]);
+        if (!latestRes.ok) throw new Error(`latest HTTP ${latestRes.status}`);
+        const latestJson = (await latestRes.json()) as Latest;
+        const eventsJson = eventsRes.ok ? (await eventsRes.json()) as { events: DoorEvent[] } : { events: [] };
+        if (mounted) {
+          setData(latestJson);
+          setEvents(eventsJson.events.slice(0, 8));
+          setError(null);
+          setLastUpdateMs(Date.now());
+        }
       } catch (e) {
         if (mounted) setError(e instanceof Error ? e.message : "Failed to load");
       }
@@ -80,6 +110,8 @@ export default function DashboardClient() {
     const id = window.setInterval(load, Math.max(2000, intervalMs));
     return () => { mounted = false; window.clearInterval(id); };
   }, [intervalMs]);
+
+  const secondsSinceUpdate = lastUpdateMs === null ? null : Math.max(0, (clientNow - lastUpdateMs) / 1000);
 
   const risk = useMemo(() => {
     if (!data?.indoor || !data.outdoor) return "WAITING";
@@ -92,10 +124,21 @@ export default function DashboardClient() {
 
   return (
     <main className="mx-auto max-w-6xl p-6 md:p-10">
-      <div className="mb-8">
-        <p className="text-sm font-medium text-zinc-500">DoorSign Physics Project</p>
-        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Thermal Disturbance Dashboard</h1>
-        <p className="mt-2 max-w-3xl text-zinc-600 dark:text-zinc-400">Indoor Node A and Outdoor Node B report independently over Wi-Fi. PostgreSQL is the source of truth.</p>
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-sm font-medium text-zinc-500">DoorSign Physics Project</p>
+          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Thermal Disturbance Dashboard</h1>
+          <p className="mt-2 max-w-3xl text-zinc-600 dark:text-zinc-400">Indoor Node A and Outdoor Node B report independently over Wi-Fi. PostgreSQL is the source of truth.</p>
+        </div>
+        <div className="text-sm text-zinc-500">
+          {error ? (
+            <span className="rounded-full bg-red-100 px-3 py-1 font-semibold text-red-700 dark:bg-red-950/40 dark:text-red-300">API error</span>
+          ) : secondsSinceUpdate === null ? (
+            "loading…"
+          ) : (
+            <>updated {formatLastSeen(secondsSinceUpdate)} · polling every {Math.round(intervalMs / 1000)} s</>
+          )}
+        </div>
       </div>
 
       {error && <div className="mb-6 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-700 dark:bg-red-950/20 dark:text-red-200">Dashboard API error: {error}. Check PostgreSQL and run migrations.</div>}
@@ -132,7 +175,7 @@ export default function DashboardClient() {
 
       <div className="mt-4 grid gap-4 md:grid-cols-3">
         <Card title="Door state"><div className="text-3xl font-semibold">{data?.indoor?.door_state ?? "--"}</div><div className="mt-1 text-sm text-zinc-500">Indoor Node A</div></Card>
-        <Card title="Delta T"><div className="text-3xl font-semibold">{data?.delta_t_c == null ? "--" : `${data.delta_t_c.toFixed(2)} °C`}</div><div className="mt-1 text-sm text-zinc-500">T_in - T_out</div></Card>
+        <Card title="Delta T"><div className="text-3xl font-semibold">{data?.delta_t_c == null ? "--" : `${data.delta_t_c.toFixed(2)} °C`}</div><div className="mt-1 text-sm text-zinc-500">T_in - T_out (latest pair)</div></Card>
         <Card title="Experimental status"><div className="text-3xl font-semibold">{risk}</div><div className="mt-1 text-sm text-zinc-500">Starter transparent rule</div></Card>
       </div>
 
@@ -150,6 +193,29 @@ export default function DashboardClient() {
             )}
           </Card>
         ))}
+      </div>
+
+      <div className="mt-4">
+        <Card title="Recent door events (24 h)">
+          {events.length === 0 ? (
+            <p className="text-zinc-500">{data?.indoor ? "No door events recorded in the last 24 hours." : "Door events appear once readings exist."}</p>
+          ) : (
+            <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
+              {events.map((e, i) => (
+                <li key={i} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+                  <span className="font-mono text-zinc-600 dark:text-zinc-400">
+                    {formatEventTime(e.opened_at)} → {e.closed_at ? formatEventTime(e.closed_at) : "still open"}
+                  </span>
+                  <span className="text-zinc-500">
+                    {e.duration_s === null ? "ongoing" : `${e.duration_s.toFixed(1)} s`}
+                    {e.start_unknown && " · start not observed"}
+                    {e.end_truncated && " · truncated by reboot"}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
       </div>
 
       <div className="mt-6 text-sm text-zinc-500">Historical plots and model overlays arrive in later BigBang sessions.</div>

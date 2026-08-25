@@ -1,0 +1,6 @@
+{
+  "session": "S11",
+  "recorded_at": "2026-08-25T05:45:10.465727+00:00",
+  "evidence": "DashboardClient upgraded: last-update indicator with 1s client tick + polling disclosure, per-device status badges/last-seen/RSSI/clock warnings (S09), recent door-events feed from /api/events with duration + start_unknown/end_truncated annotations, UNSEEN empty-state copy, error banner; polling via fetch no-store (no sockets); responsive md: grid breakpoints stack on phone width. scripts/test_dashboard.mjs 15/15 PASS across four truthful states: both-offline (real data), one-node-live (fresh synthetic indoor row -> indoor ONLINE + outdoor OFFLINE), stale (120s-old row -> STALE), no-data (empty scratch DB doorsign_empty on separate :3101 server -> both UNSEEN, zero events, page renders, no crash); NTP-missing clock warning surfaced on fresh row; scratch DB dropped after test; lint+build clean",
+  "required_tag": "session/S11"
+}
