@@ -12,3 +12,5 @@ firmware/arduino-ide/**/secrets.h
 analysis/output/
 data/private/
 setup_*.zsh
+vercel-api-key
+.vercel
