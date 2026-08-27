@@ -15,6 +15,7 @@
     "test:history": "node scripts/test_history.mjs",
     "test:physics": "node scripts/test_physics.mjs",
     "test:experiments": "node scripts/test_experiments.mjs",
+    "test:deploy-prep": "node scripts/test_deploy_prep.mjs",
     "validate:repo": "python3 tools/validate_repo.py"
   },
   "dependencies": {

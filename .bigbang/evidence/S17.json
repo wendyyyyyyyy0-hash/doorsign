@@ -1,0 +1,6 @@
+{
+  "session": "S17",
+  "recorded_at": "2026-08-27T05:09:33.553697+00:00",
+  "evidence": "Production path validated locally with no architecture change: npm run build clean (7 dynamic API routes + dashboard); vercel.json (nextjs framework, standard build command); docs/DEPLOYMENT.md complete runbook (Neon pooled vs direct endpoints, env var table DATABASE_URL/DEVICE_INGEST_KEY, idempotent migration procedure, import-from-GitHub flow, post-deploy curl checks, firmware HTTPS+ROOT_CA_PEM switch, rollback); scripts/test_deploy_prep.mjs 16/16 PASS: production build, fresh isolated DB doorsign_prodcheck with migrations applied twice, production server on :3102 with env-injected DATABASE_URL+DEVICE_INGEST_KEY only, /api/health database:ok, dashboard 200, unsigned ingest 401, signed ingest 200 with row visible in /api/latest, docs/env/gitignore/secret-tracking checklist. LIVE DEPLOY BLOCKED only by missing Vercel account + Neon credentials (external dependency, user to provide on-site): no code or architecture blocker. ESP32 HTTPS ingest from hardware deferred with S16/S18 to the on-site phase.",
+  "required_tag": "session/S17"
+}
