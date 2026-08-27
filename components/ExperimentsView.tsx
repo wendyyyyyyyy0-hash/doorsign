@@ -9,14 +9,20 @@ type Trial = {
   trial_index: number;
   started_at: string;
   ended_at: string | null;
-  planned_door_duration_s: number | null;
-  actual_door_duration_s: number | null;
-  initial_delta_t_c: number | null;
-  d_t_c_s: number | null;
-  recovery_time_s: number | null;
+  planned_door_duration_s: number | string | null;
+  actual_door_duration_s: number | string | null;
+  initial_delta_t_c: number | string | null;
+  d_t_c_s: number | string | null;
+  recovery_time_s: number | string | null;
   anomaly: boolean;
   notes: string | null;
 };
+
+function num(value: number | string | null | undefined): number | null {
+  if (value === null || value === undefined) return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
 
 type ExperimentsResponse = {
   ok: boolean;
@@ -162,17 +168,23 @@ export default function ExperimentsView() {
                     </tr>
                   </thead>
                   <tbody className="font-mono text-zinc-700 dark:text-zinc-300">
-                    {c.trials.map((t) => (
-                      <tr key={t.id} className={t.anomaly ? "text-amber-700 dark:text-amber-400" : ""}>
-                        <td className="py-1 pr-3">{t.experiment_code}{t.ended_at === null ? " · running" : ""}</td>
-                        <td className="py-1 pr-3">{t.planned_door_duration_s ?? "--"} s</td>
-                        <td className="py-1 pr-3">{t.actual_door_duration_s === null ? "--" : `${t.actual_door_duration_s.toFixed(1)} s`}</td>
-                        <td className="py-1 pr-3">{t.initial_delta_t_c === null ? "--" : `${t.initial_delta_t_c.toFixed(2)} °C`}</td>
-                        <td className="py-1 pr-3">{t.d_t_c_s === null ? "--" : `${t.d_t_c_s.toFixed(0)} °C·s`}</td>
-                        <td className="py-1 pr-3">{t.recovery_time_s === null ? "--" : `${t.recovery_time_s.toFixed(0)} s`}</td>
-                        <td className="py-1 pr-3 font-sans">{t.notes ?? ""}</td>
-                      </tr>
-                    ))}
+                    {c.trials.map((t) => {
+                      const actual = num(t.actual_door_duration_s);
+                      const initialDelta = num(t.initial_delta_t_c);
+                      const dT = num(t.d_t_c_s);
+                      const recovery = num(t.recovery_time_s);
+                      return (
+                        <tr key={t.id} className={t.anomaly ? "text-amber-700 dark:text-amber-400" : ""}>
+                          <td className="py-1 pr-3">{t.experiment_code}{t.ended_at === null ? " · running" : ""}</td>
+                          <td className="py-1 pr-3">{num(t.planned_door_duration_s) ?? "--"} s</td>
+                          <td className="py-1 pr-3">{actual === null ? "--" : `${actual.toFixed(1)} s`}</td>
+                          <td className="py-1 pr-3">{initialDelta === null ? "--" : `${initialDelta.toFixed(2)} °C`}</td>
+                          <td className="py-1 pr-3">{dT === null ? "--" : `${dT.toFixed(0)} °C·s`}</td>
+                          <td className="py-1 pr-3">{recovery === null ? "--" : `${recovery.toFixed(0)} s`}</td>
+                          <td className="py-1 pr-3 font-sans">{t.notes ?? ""}</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

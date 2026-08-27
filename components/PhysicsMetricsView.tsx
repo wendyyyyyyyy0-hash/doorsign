@@ -5,16 +5,22 @@ import { useEffect, useState } from "react";
 type Metrics = {
   opened_at: string;
   closed_at: string | null;
-  duration_s: number | null;
-  baseline_c: number | null;
+  duration_s: number | string | null;
+  baseline_c: number | string | null;
   baseline_samples: number;
-  peak_amplitude_c: number | null;
-  d_t_c_s: number | null;
-  recovery_time_s: number | null;
+  peak_amplitude_c: number | string | null;
+  d_t_c_s: number | string | null;
+  recovery_time_s: number | string | null;
   recovery_reached: boolean;
   analysis_samples: number;
   notes: string[];
 };
+
+function num(value: number | string | null | undefined): number | null {
+  if (value === null || value === undefined) return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
 
 type MetricsResponse = {
   ok: boolean;
@@ -52,6 +58,11 @@ export default function PhysicsMetricsView() {
   }, []);
 
   const latest = data?.metrics.find((m) => m.closed_at !== null && m.d_t_c_s !== null) ?? null;
+  const latestDuration = latest ? num(latest.duration_s) : null;
+  const latestBaseline = latest ? num(latest.baseline_c) : null;
+  const latestPeak = latest ? num(latest.peak_amplitude_c) : null;
+  const latestDT = latest ? num(latest.d_t_c_s) : null;
+  const latestRecovery = latest ? num(latest.recovery_time_s) : null;
 
   return (
     <section className="mt-4">
@@ -65,15 +76,15 @@ export default function PhysicsMetricsView() {
         {data && latest && (
           <>
             <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <Metric label="Door-open duration" value={latest.duration_s === null ? "--" : `${latest.duration_s.toFixed(1)} s`} />
-              <Metric label="Baseline T_in" value={latest.baseline_c === null ? "--" : `${latest.baseline_c.toFixed(2)} °C`} />
-              <Metric label="Peak |ΔT_in|" value={latest.peak_amplitude_c === null ? "--" : `${latest.peak_amplitude_c.toFixed(2)} °C`} />
-              <Metric label="Thermal disturbance D_T" value={latest.d_t_c_s === null ? "--" : `${latest.d_t_c_s.toFixed(0)} °C·s`} />
+              <Metric label="Door-open duration" value={latestDuration === null ? "--" : `${latestDuration.toFixed(1)} s`} />
+              <Metric label="Baseline T_in" value={latestBaseline === null ? "--" : `${latestBaseline.toFixed(2)} °C`} />
+              <Metric label="Peak |ΔT_in|" value={latestPeak === null ? "--" : `${latestPeak.toFixed(2)} °C`} />
+              <Metric label="Thermal disturbance D_T" value={latestDT === null ? "--" : `${latestDT.toFixed(0)} °C·s`} />
             </div>
             <div className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
               Recovery:{" "}
               {latest.recovery_reached
-                ? `${latest.recovery_time_s?.toFixed(1)} s to within ${Math.round((data.params.recoveryFraction ?? 0) * 100)}% of peak`
+                ? `${latestRecovery?.toFixed(1)} s to within ${Math.round((data.params.recoveryFraction ?? 0) * 100)}% of peak`
                 : "not reached inside the analysis window"}
             </div>
             <div className="mt-1 text-xs text-zinc-500">
