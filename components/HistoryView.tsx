@@ -23,7 +23,9 @@ type HistoryResponse = {
     outdoor_unpaired: number;
   };
   truncated: boolean;
+  decimated?: boolean;
   row_limit: number;
+  display_row_limit?: number;
   rows: HistoryRow[];
   delta_t: { ts: string; delta_t_c: number; skew_s: number }[];
   door_events: { opened_at: string; closed_at: string | null; duration_s: number | null; start_unknown: boolean; end_truncated: boolean }[];
@@ -125,6 +127,11 @@ export default function HistoryView() {
               <span className="text-amber-600 dark:text-amber-400">{data.sample_counts.indoor_unpaired} indoor + {data.sample_counts.outdoor_unpaired} outdoor unpaired (retained, not shown in ΔT)</span>
             )}
             {data.truncated && <span className="text-amber-600 dark:text-amber-400">Range truncated at {data.row_limit} rows - narrow the window for full data</span>}
+            {data.decimated && (
+              <span className="text-amber-600 dark:text-amber-400">
+                Chart decimated to {data.display_row_limit ?? 4000} display points (full {data.sample_counts.indoor + data.sample_counts.outdoor} samples fetched) - short excursions may flatten; Export CSV keeps every raw sample
+              </span>
+            )}
             <span>{data.door_events.length} door events</span>
           </div>
         )}

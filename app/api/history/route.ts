@@ -5,6 +5,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const ROW_LIMIT = 25000;
+const MAX_RETURN_ROWS = 4000;
 
 type HistoryRow = {
   device_id: string;
@@ -17,6 +18,19 @@ type HistoryRow = {
   pressure_hpa: number;
   door_state: "OPEN" | "CLOSED" | null;
 };
+
+/** Deterministic uniform decimation keeping first+last row.
+ * Amplitude distortion is disclosed to the client via `decimated: true`. */
+function decimate<T extends { ts: string | Date }>(rows: T[], max: number): { kept: T[]; decimated: boolean } {
+  if (rows.length <= max) return { kept: rows, decimated: false };
+  const kept: T[] = [];
+  const step = (rows.length - 1) / (max - 1);
+  for (let i = 0; i < max; i++) {
+    kept.push(rows[Math.round(i * step)]);
+  }
+  kept[kept.length - 1] = rows[rows.length - 1];
+  return { kept, decimated: true };
+}
 
 function csvEscape(value: string | number | null): string {
   if (value === null || value === undefined) return "";
@@ -56,11 +70,14 @@ export async function GET(request: Request) {
   const truncated = rows.length > ROW_LIMIT;
   const limited = rows.slice(0, ROW_LIMIT);
 
-  const indoor = limited.filter((r) => r.role === "INDOOR");
-  const outdoor = limited.filter((r) => r.role === "OUTDOOR");
+  // Chart payload decimation: pairing/door events are computed on the FULL
+  // fetched set first, then display rows are uniformly thinned so the JSON
+  // payload stays small. CSV export always returns full-resolution rows.
+  const indoorFull = limited.filter((r) => r.role === "INDOOR");
+  const outdoorFull = limited.filter((r) => r.role === "OUTDOOR");
   const pairing = pairReadings(
-    indoor.map((r) => ({ ...r, ts: r.ts })),
-    outdoor.map((r) => ({ ...r, ts: r.ts })),
+    indoorFull.map((r) => ({ ...r, ts: r.ts })),
+    outdoorFull.map((r) => ({ ...r, ts: r.ts })),
     10,
   );
   const delta = pairing.pairs.map((p) => ({
@@ -69,7 +86,7 @@ export async function GET(request: Request) {
     skew_s: p.skew_s,
   }));
 
-  const doorReadings = indoor.map((r) => ({
+  const doorReadings = indoorFull.map((r) => ({
     device_id: r.device_id,
     boot_id: r.boot_id,
     seq: r.seq,
@@ -83,6 +100,11 @@ export async function GET(request: Request) {
     start_unknown: e.start_unknown,
     end_truncated: e.end_truncated,
   }));
+
+  const indoorDec = decimate(indoorFull, MAX_RETURN_ROWS / 2);
+  const outdoorDec = decimate(outdoorFull, MAX_RETURN_ROWS / 2);
+  const deltaDec = decimate(delta, MAX_RETURN_ROWS / 2);
+  const decimated = indoorDec.decimated || outdoorDec.decimated || deltaDec.decimated;
 
   if (format === "csv") {
     const header = "device_id,role,timestamp,temperature_c,humidity_pct,pressure_hpa,door_state";
@@ -106,16 +128,18 @@ export async function GET(request: Request) {
     since: sinceIso,
     until: untilIso,
     sample_counts: {
-      indoor: indoor.length,
-      outdoor: outdoor.length,
+      indoor: indoorFull.length,
+      outdoor: outdoorFull.length,
       paired: pairing.pairs.length,
       indoor_unpaired: pairing.indoor_unmatched.length,
       outdoor_unpaired: pairing.outdoor_unmatched.length,
     },
     truncated,
+    decimated,
     row_limit: ROW_LIMIT,
-    rows: limited,
-    delta_t: delta,
+    display_row_limit: MAX_RETURN_ROWS,
+    rows: [...indoorDec.kept, ...outdoorDec.kept].sort((a, b) => new Date(a.ts).getTime() - new Date(b.ts).getTime()),
+    delta_t: deltaDec.kept,
     door_events: events,
   });
 }
