@@ -124,19 +124,25 @@ export default function HistoryView() {
         {error && <div className="mt-3 border-l-4 border-[#ff4655] bg-[#ffe1e4] p-3 text-sm font-semibold text-[#b3212e]">History API error: {error}</div>}
 
         {data && (
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs font-semibold uppercase tracking-[0.1em] text-[#5a6470]">
-            <span>{data.sample_counts.indoor} indoor · {data.sample_counts.outdoor} outdoor samples</span>
-            <span>{data.sample_counts.paired} paired for ΔT (±10 s tolerance)</span>
-            {(data.sample_counts.indoor_unpaired > 0 || data.sample_counts.outdoor_unpaired > 0) && (
-              <span className="text-[#9a6b1f]">{data.sample_counts.indoor_unpaired} indoor + {data.sample_counts.outdoor_unpaired} outdoor unpaired (retained, not shown in ΔT)</span>
-            )}
-            {data.truncated && <span className="text-[#9a6b1f]">Range truncated at {data.row_limit} rows - narrow the window for full data</span>}
+          <div className="mt-3 space-y-1 text-xs font-semibold text-[#5a6470]">
+            <div>
+              <span className="text-[#0f1923]">{data.sample_counts.indoor}</span> indoor + <span className="text-[#0f1923]">{data.sample_counts.outdoor}</span> outdoor readings in range
+              {data.sample_counts.indoor + data.sample_counts.outdoor > 0 && (
+                <span className="text-[#5a6470]"> · <span className="text-[#0f1923]">{data.door_events.length}</span> door {data.door_events.length === 1 ? "event" : "events"} (amber bands)</span>
+              )}
+            </div>
+            <div>
+              ΔT line uses <span className="text-[#0f1923]">{data.sample_counts.paired}</span> matched pairs (both nodes measured within ±10 s)
+              {data.sample_counts.indoor_unpaired + data.sample_counts.outdoor_unpaired > 0 && (
+                <span className="text-[#9a6b1f]"> · {data.sample_counts.indoor_unpaired + data.sample_counts.outdoor_unpaired} readings had no time match, so no ΔT for them (a node was offline or clocks drifted)</span>
+              )}
+            </div>
+            {data.truncated && <div className="text-[#9a6b1f]">Large range: only the newest {data.row_limit} readings fetched - narrow the window to see everything.</div>}
             {data.decimated && (
-              <span className="text-[#9a6b1f]">
-                Chart decimated to {data.display_row_limit ?? 4000} display points (full {data.sample_counts.indoor + data.sample_counts.outdoor} samples fetched) - short excursions may flatten; Export CSV keeps every raw sample
-              </span>
+              <div className="text-[#9a6b1f]">
+                Dense data: chart shows {data.display_row_limit ?? 4000} sampled points of {data.sample_counts.indoor + data.sample_counts.outdoor} - brief spikes may look smaller. <span className="text-[#0f1923]">Export CSV</span> keeps every reading.
+              </div>
             )}
-            <span>{data.door_events.length} door events</span>
           </div>
         )}
 
