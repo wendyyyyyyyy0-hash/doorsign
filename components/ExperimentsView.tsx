@@ -128,7 +128,7 @@ export default function ExperimentsView() {
             </button>
           </div>
         ) : (
-          <div className="mt-4 grid gap-3 sm:grid-cols-4">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <input className={inputClass} placeholder="condition code (e.g. open30s)" value={condition} onChange={(e) => setCondition(e.target.value)} />
             <input className={inputClass} placeholder="planned open s" value={plannedDuration} onChange={(e) => setPlannedDuration(e.target.value)} inputMode="numeric" />
             <input className={inputClass} placeholder="notes (optional)" value={notes} onChange={(e) => setNotes(e.target.value)} />

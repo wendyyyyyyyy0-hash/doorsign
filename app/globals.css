@@ -2,6 +2,20 @@
 
 :root {
   color-scheme: light;
+
+  /* Fluid base scale: 16px phone -> 17px tablet -> 18px desktop -> 20px TV-distance */
+  --fluid-page: clamp(16px, 1rem + 0.25vw, 20px);
+}
+
+html {
+  font-size: var(--fluid-page);
+}
+
+/* Large-format displays (TV/projector, viewed from a distance): scale up further */
+@media (min-width: 2200px) {
+  html {
+    font-size: 24px;
+  }
 }
 
 body {

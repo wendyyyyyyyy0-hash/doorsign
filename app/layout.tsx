@@ -6,6 +6,12 @@ export const metadata: Metadata = {
   description: "Dual ESP32-C3 doorway thermal disturbance research dashboard",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">

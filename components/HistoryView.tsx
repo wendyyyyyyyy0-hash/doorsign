@@ -88,12 +88,12 @@ export default function HistoryView() {
   return (
     <section className="mt-4">
       <div className="rounded-none border border-[#0f1923]/15 bg-white p-5 shadow-[0_1px_3px_rgba(15,25,35,0.08)]">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5a6470]">
             <span className="inline-block h-3 w-1 bg-[#ff4655]" aria-hidden="true" />
             History
           </h2>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {RANGES.map((r) => (
               <button
                 key={r.minutes}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export type Series = {
   name: string;
@@ -31,7 +31,18 @@ const BAND = "rgba(255, 70, 85, 0.15)";
 
 export default function HistoryChart({ series, events, yLabel, height = 320, bucketNote }: Props) {
   const [hover, setHover] = useState<{ x: number; items: { name: string; v: number }[]; t: number } | null>(null);
-  const viewH = height;
+  const [isCompact, setIsCompact] = useState(false);
+
+  // Track viewport width to adapt tick density for phone/tablet/desktop/TV.
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 640px)");
+    const update = () => setIsCompact(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const viewH = isCompact ? Math.round(height * 0.85) : height;
 
   const { xMin, xMax, yMin, yMax } = useMemo(() => {
     const all = series.flatMap((s) => s.points);
@@ -71,25 +82,28 @@ export default function HistoryChart({ series, events, yLabel, height = 320, buc
   }, [series, xMin, xMax, innerW]);
 
   const yTicks = useMemo(() => {
+    const steps = isCompact ? 3 : 5;
     const ticks: number[] = [];
-    const steps = 5;
     for (let i = 0; i <= steps; i++) ticks.push(yMin + ((yMax - yMin) * i) / steps);
     return ticks;
-  }, [yMin, yMax]);
+  }, [yMin, yMax, isCompact]);
 
   const xTicks = useMemo(() => {
+    const steps = isCompact ? 3 : 6;
     const ticks: { t: number; label: string }[] = [];
-    const steps = 6;
     for (let i = 0; i <= steps; i++) {
       const t = xMin + ((xMax - xMin) * i) / steps;
       ticks.push({ t, label: new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
     }
     return ticks;
-  }, [xMin, xMax]);
+  }, [xMin, xMax, isCompact]);
 
-  const onMove = (e: React.MouseEvent<SVGSVGElement>) => {
+  const onMove = (e: React.MouseEvent<SVGSVGElement> | React.TouchEvent<SVGSVGElement>) => {
+    const isTouch = "touches" in e;
+    const clientX = isTouch ? (e as React.TouchEvent<SVGSVGElement>).touches[0]?.clientX : (e as React.MouseEvent<SVGSVGElement>).clientX;
+    if (clientX === undefined) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const px = ((e.clientX - rect.left) / rect.width) * VIEW_W;
+    const px = ((clientX - rect.left) / rect.width) * VIEW_W;
     const t = xMin + ((px - PADDING.left) / innerW) * (xMax - xMin);
     const items = series
       .map((s) => {
@@ -121,6 +135,9 @@ export default function HistoryChart({ series, events, yLabel, height = 320, buc
         aria-label={`Chart: ${series.map((s) => s.name).join(", ")} over time`}
         onMouseMove={onMove}
         onMouseLeave={() => setHover(null)}
+        onTouchStart={onMove}
+        onTouchMove={onMove}
+        onTouchEnd={() => setHover(null)}
       >
         {/* door-open bands */}
         {events.map((e, i) => {
@@ -160,7 +177,7 @@ export default function HistoryChart({ series, events, yLabel, height = 320, buc
         )}
       </svg>
 
-      <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-semibold uppercase tracking-[0.1em] text-[#5a6470]">
+      <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-semibold uppercase tracking-[0.1em] text-[#5a6470] sm:text-[11px]">
         {series.map((s) => (
           <span key={s.name} className="flex items-center gap-1.5">
             <span className="inline-block h-0.5 w-4" style={{ background: s.color }} />
@@ -172,11 +189,13 @@ export default function HistoryChart({ series, events, yLabel, height = 320, buc
           door open
         </span>
         {hover && (
-          <span className="font-mono tracking-normal">
-            {new Date(hover.t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
-            {" · "}
-            {hover.items.map((it) => `${it.name} ${it.v.toFixed(2)}`).join(" · ")}
-          </span>
+          <div className="order-first w-full font-mono tracking-normal normal-case sm:order-none sm:w-auto">
+            <span className="rounded-none bg-[#0f1923] px-2 py-1 text-[#0f1923] [background:#ece8e1]">
+              {new Date(hover.t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+              {" · "}
+              {hover.items.map((it) => `${it.name} ${it.v.toFixed(2)}`).join(" · ")}
+            </span>
+          </div>
         )}
       </div>
       {bucketNote && <p className="mt-1 text-xs font-semibold text-[#5a6470]">{bucketNote}</p>}

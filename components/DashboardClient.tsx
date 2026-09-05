@@ -129,30 +129,33 @@ export default function DashboardClient() {
   }, [data]);
 
   return (
-    <main className="mx-auto max-w-6xl p-6 md:p-10">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
+    <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 md:px-8 md:py-10">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 md:mb-8">
+        <div className="min-w-0">
           <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#ff4655]">DoorSign Physics Project</p>
-          <h1 className="mt-1 text-4xl font-black uppercase tracking-tight text-[#0f1923] md:text-5xl">Thermal Disturbance <span className="text-[#ff4655]">Dashboard</span></h1>
-          <p className="mt-2 max-w-3xl text-sm text-[#5a6470]">Indoor Node A and Outdoor Node B report independently over Wi-Fi. PostgreSQL is the source of truth.</p>
+          <h1 className="mt-1 text-3xl font-black uppercase leading-none tracking-tight text-[#0f1923] sm:text-4xl md:text-5xl">
+            Thermal Disturbance <span className="text-[#ff4655]">Dashboard</span>
+          </h1>
+          <p className="mt-2 hidden max-w-3xl text-sm text-[#5a6470] sm:block">Indoor Node A and Outdoor Node B report independently over Wi-Fi. PostgreSQL is the source of truth.</p>
+          <p className="mt-2 text-xs text-[#5a6470] sm:hidden">Indoor and outdoor nodes report over Wi-Fi.</p>
         </div>
-        <div className="text-xs font-semibold uppercase tracking-[0.15em] text-[#5a6470]">
+        <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#5a6470] sm:text-xs">
           {error ? (
             <span className="rounded-none bg-[#ffe1e4] px-3 py-1 text-[#b3212e]">API error</span>
           ) : secondsSinceUpdate === null ? (
             "loading…"
           ) : (
-            <>updated {formatLastSeen(secondsSinceUpdate)} · polling every {Math.round(intervalMs / 1000)} s</>
+            <>updated {formatLastSeen(secondsSinceUpdate)}<span className="hidden sm:inline"> · polling every {Math.round(intervalMs / 1000)} s</span></>
           )}
         </div>
       </div>
 
       {error && <div className="mb-6 border-l-4 border-[#ff4655] bg-[#ffe1e4] p-4 text-sm font-semibold text-[#b3212e]">Dashboard API error: {error}. Check PostgreSQL and run migrations.</div>}
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 2xl:grid-cols-3">
         {data?.devices.map((d) => (
           <Card key={d.device_id} title={d.label}>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <span className={`px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] ${statusStyle[d.status]}`}>{d.status}</span>
               <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#5a6470]">last seen {formatLastSeen(d.seconds_since_seen)}</span>
               {d.rssi_dbm !== null && <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#5a6470]">RSSI {d.rssi_dbm} dBm</span>}
@@ -179,26 +182,26 @@ export default function DashboardClient() {
         )}
       </div>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 2xl:grid-cols-3">
         <Card title="Door state">
-          <div className={`text-3xl font-black uppercase ${data?.indoor?.door_state === "OPEN" ? "text-[#ff4655]" : "text-[#0f1923]"}`}>{data?.indoor?.door_state ?? "--"}</div>
+          <div className={`text-2xl font-black uppercase sm:text-3xl lg:text-4xl ${data?.indoor?.door_state === "OPEN" ? "text-[#ff4655]" : "text-[#0f1923]"}`}>{data?.indoor?.door_state ?? "--"}</div>
           <div className="mt-1 text-xs font-semibold uppercase tracking-[0.15em] text-[#5a6470]">Indoor Node A</div>
         </Card>
         <Card title="Delta T">
-          <div className="text-3xl font-black text-[#0f1923]">{data?.delta_t_c == null ? "--" : `${data.delta_t_c.toFixed(2)} °C`}</div>
+          <div className="text-2xl font-black text-[#0f1923] sm:text-3xl lg:text-4xl">{data?.delta_t_c == null ? "--" : `${data.delta_t_c.toFixed(2)} °C`}</div>
           <div className="mt-1 text-xs font-semibold uppercase tracking-[0.15em] text-[#5a6470]">T_in - T_out (latest pair)</div>
         </Card>
         <Card title="Experimental status">
-          <div className={`text-3xl font-black uppercase ${risk === "HIGH" ? "text-[#ff4655]" : "text-[#0f1923]"}`}>{risk}</div>
+          <div className={`text-2xl font-black uppercase sm:text-3xl lg:text-4xl ${risk === "HIGH" ? "text-[#ff4655]" : "text-[#0f1923]"}`}>{risk}</div>
           <div className="mt-1 text-xs font-semibold uppercase tracking-[0.15em] text-[#5a6470]">Starter transparent rule</div>
         </Card>
       </div>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
         {[data?.indoor, data?.outdoor].map((r, i) => (
           <Card key={i} title={i === 0 ? "Indoor Node A" : "Outdoor Node B"}>
             {r ? (
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <Metric label="Temperature" value={`${Number(r.temperature_c).toFixed(2)} °C`} />
                 <Metric label="Humidity" value={`${Number(r.humidity_pct).toFixed(1)} %`} />
                 <Metric label="Pressure" value={`${Number(r.pressure_hpa).toFixed(1)} hPa`} />
@@ -210,7 +213,7 @@ export default function DashboardClient() {
         ))}
       </div>
 
-      <div className="mt-4">
+      <div className="mt-3 sm:mt-4">
         <Card title="Recent door events (24 h)">
           {events.length === 0 ? (
             <p className="text-sm text-[#5a6470]">{data?.indoor ? "No door events recorded in the last 24 hours." : "Door events appear once readings exist."}</p>

@@ -78,7 +78,7 @@ export default function PhysicsMetricsView() {
         )}
         {data && latest && (
           <>
-            <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <Metric label="Door-open duration" value={latestDuration === null ? "--" : `${latestDuration.toFixed(1)} s`} />
               <Metric label="Baseline T_in" value={latestBaseline === null ? "--" : `${latestBaseline.toFixed(2)} °C`} />
               <Metric label="Peak |ΔT_in|" value={latestPeak === null ? "--" : `${latestPeak.toFixed(2)} °C`} />
