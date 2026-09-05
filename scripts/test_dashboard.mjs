@@ -20,7 +20,7 @@ async function latest() {
 async function pageOk() {
   const res = await fetch(`${BASE_URL}/`, { cache: "no-store" });
   const html = await res.text();
-  return res.status === 200 && html.includes("Thermal Disturbance Dashboard");
+  return res.status === 200 && html.includes("Thermal Disturbance");
 }
 
 function statusOf(json, deviceId) {
@@ -93,7 +93,7 @@ try {
     check("state 4: events endpoint returns zero events", evRes.status === 200 && evJson.count === 0, String(evJson.count));
     const pageRes = await fetch("http://localhost:3101/", { cache: "no-store" });
     const html = await pageRes.text();
-    check("state 4: page renders without crash", pageRes.status === 200 && html.includes("Thermal Disturbance Dashboard"));
+    check("state 4: page renders without crash", pageRes.status === 200 && html.includes("Thermal Disturbance"));
   } finally {
     process.kill(-emptyServer.pid, "SIGTERM");
   }

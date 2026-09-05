@@ -25,6 +25,9 @@ type Props = {
 
 const PADDING = { top: 16, right: 16, bottom: 36, left: 56 };
 const VIEW_W = 960;
+const GRID = "#d8d4cd";
+const LABEL = "#5a6470";
+const BAND = "rgba(255, 70, 85, 0.15)";
 
 export default function HistoryChart({ series, events, yLabel, height = 320, bucketNote }: Props) {
   const [hover, setHover] = useState<{ x: number; items: { name: string; v: number }[]; t: number } | null>(null);
@@ -103,7 +106,7 @@ export default function HistoryChart({ series, events, yLabel, height = 320, buc
 
   if (series.every((s) => s.points.length === 0)) {
     return (
-      <div className="flex h-40 items-center justify-center rounded-xl border border-dashed border-zinc-300 text-sm text-zinc-500 dark:border-zinc-700">
+      <div className="flex h-40 items-center justify-center border border-dashed border-[#0f1923]/25 text-sm font-semibold uppercase tracking-[0.15em] text-[#5a6470]">
         No samples in this range.
       </div>
     );
@@ -124,20 +127,20 @@ export default function HistoryChart({ series, events, yLabel, height = 320, buc
           const x1 = toX(e.openedAt);
           const x2 = toX(e.closedAt ?? xMax);
           return (
-            <rect key={i} x={x1} y={PADDING.top} width={Math.max(1, x2 - x1)} height={innerH} fill="rgba(245, 158, 11, 0.18)" data-open-band={i} />
+            <rect key={i} x={x1} y={PADDING.top} width={Math.max(1, x2 - x1)} height={innerH} fill={BAND} data-open-band={i} />
           );
         })}
 
         {yTicks.map((v, i) => (
           <g key={i}>
-            <line x1={PADDING.left} x2={VIEW_W - PADDING.right} y1={toY(v)} y2={toY(v)} stroke="currentColor" className="text-zinc-200 dark:text-zinc-800" strokeWidth={1} />
-            <text x={PADDING.left - 8} y={toY(v) + 4} textAnchor="end" className="fill-zinc-500 text-[11px]">{v.toFixed(1)}</text>
+            <line x1={PADDING.left} x2={VIEW_W - PADDING.right} y1={toY(v)} y2={toY(v)} stroke={GRID} strokeWidth={1} />
+            <text x={PADDING.left - 8} y={toY(v) + 4} textAnchor="end" fill={LABEL} fontSize={11} fontWeight={600}>{v.toFixed(1)}</text>
           </g>
         ))}
         {xTicks.map((tk, i) => (
-          <text key={i} x={toX(tk.t)} y={viewH - 12} textAnchor="middle" className="fill-zinc-500 text-[11px]">{tk.label}</text>
+          <text key={i} x={toX(tk.t)} y={viewH - 12} textAnchor="middle" fill={LABEL} fontSize={11} fontWeight={600}>{tk.label}</text>
         ))}
-        <text x={12} y={PADDING.top + 4} className="fill-zinc-500 text-[11px]">{yLabel}</text>
+        <text x={12} y={PADDING.top + 4} fill={LABEL} fontSize={11} fontWeight={700}>{yLabel}</text>
 
         {bucketed.map((s) => {
           if (s.buckets.length === 0) return null;
@@ -153,11 +156,11 @@ export default function HistoryChart({ series, events, yLabel, height = 320, buc
         })}
 
         {hover && (
-          <line x1={hover.x} x2={hover.x} y1={PADDING.top} y2={PADDING.top + innerH} stroke="currentColor" className="text-zinc-400" strokeWidth={1} strokeDasharray="4 3" />
+          <line x1={hover.x} x2={hover.x} y1={PADDING.top} y2={PADDING.top + innerH} stroke="#ff4655" strokeWidth={1} strokeDasharray="4 3" />
         )}
       </svg>
 
-      <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400">
+      <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-semibold uppercase tracking-[0.1em] text-[#5a6470]">
         {series.map((s) => (
           <span key={s.name} className="flex items-center gap-1.5">
             <span className="inline-block h-0.5 w-4" style={{ background: s.color }} />
@@ -165,18 +168,18 @@ export default function HistoryChart({ series, events, yLabel, height = 320, buc
           </span>
         ))}
         <span className="flex items-center gap-1.5">
-          <span className="inline-block h-3 w-4 rounded-sm" style={{ background: "rgba(245, 158, 11, 0.35)" }} />
+          <span className="inline-block h-3 w-4" style={{ background: "rgba(255, 70, 85, 0.3)" }} />
           door open
         </span>
         {hover && (
-          <span className="font-mono">
+          <span className="font-mono tracking-normal">
             {new Date(hover.t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
             {" · "}
             {hover.items.map((it) => `${it.name} ${it.v.toFixed(2)}`).join(" · ")}
           </span>
         )}
       </div>
-      {bucketNote && <p className="mt-1 text-xs text-zinc-500">{bucketNote}</p>}
+      {bucketNote && <p className="mt-1 text-xs font-semibold text-[#5a6470]">{bucketNote}</p>}
     </div>
   );
 }

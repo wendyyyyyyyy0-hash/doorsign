@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import HistoryChart, { type EventBand } from "./HistoryChart";
+
 type HistoryRow = {
   device_id: string;
   role: "INDOOR" | "OUTDOOR";
@@ -37,7 +38,7 @@ const RANGES = [
   { label: "24 h", minutes: 1440 },
 ];
 
-const COLORS = { indoor: "#2563eb", outdoor: "#059669", delta: "#dc2626" };
+const COLORS = { indoor: "#16233a", outdoor: "#0fae9e", delta: "#ff4655" };
 
 export default function HistoryView() {
   const [minutes, setMinutes] = useState(60);
@@ -85,50 +86,53 @@ export default function HistoryView() {
   const bucketed = totalPoints > 900;
 
   return (
-    <section className="mt-6">
-      <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-zinc-900">
+    <section className="mt-4">
+      <div className="rounded-none border border-[#0f1923]/15 bg-white p-5 shadow-[0_1px_3px_rgba(15,25,35,0.08)]">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">History</h2>
+          <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5a6470]">
+            <span className="inline-block h-3 w-1 bg-[#ff4655]" aria-hidden="true" />
+            History
+          </h2>
           <div className="flex flex-wrap items-center gap-2">
             {RANGES.map((r) => (
               <button
                 key={r.minutes}
                 onClick={() => setMinutes(r.minutes)}
-                className={`rounded-full px-3 py-1 text-sm font-medium ${minutes === r.minutes ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900" : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"}`}
+                className={`px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] ${minutes === r.minutes ? "bg-[#ff4655] text-white" : "border border-[#0f1923]/25 text-[#0f1923] hover:bg-[#ece8e1]"}`}
               >
                 {r.label}
               </button>
             ))}
             <button
               onClick={() => setShowDelta((v) => !v)}
-              className={`rounded-full px-3 py-1 text-sm font-medium ${showDelta ? "bg-red-100 text-red-800 dark:bg-red-950/40 dark:text-red-300" : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"}`}
+              className={`px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] ${showDelta ? "bg-[#0f1923] text-white" : "border border-[#0f1923]/25 text-[#0f1923] hover:bg-[#ece8e1]"}`}
             >
               ΔT
             </button>
             <a
               href={`/api/history?minutes=${minutes}&format=csv`}
-              className="rounded-full bg-zinc-100 px-3 py-1 text-sm font-medium text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
+              className="border border-[#0f1923]/25 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#0f1923] hover:bg-[#ece8e1]"
             >
               Export CSV
             </a>
-            <button onClick={() => setRefreshKey((k) => k + 1)} className="rounded-full bg-zinc-100 px-3 py-1 text-sm font-medium text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300">
+            <button onClick={() => setRefreshKey((k) => k + 1)} className="border border-[#0f1923]/25 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#0f1923] hover:bg-[#ece8e1]">
               refresh
             </button>
           </div>
         </div>
 
-        {error && <div className="mt-3 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950/20 dark:text-red-200">History API error: {error}</div>}
+        {error && <div className="mt-3 border-l-4 border-[#ff4655] bg-[#ffe1e4] p-3 text-sm font-semibold text-[#b3212e]">History API error: {error}</div>}
 
         {data && (
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-zinc-500">
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs font-semibold uppercase tracking-[0.1em] text-[#5a6470]">
             <span>{data.sample_counts.indoor} indoor · {data.sample_counts.outdoor} outdoor samples</span>
             <span>{data.sample_counts.paired} paired for ΔT (±10 s tolerance)</span>
             {(data.sample_counts.indoor_unpaired > 0 || data.sample_counts.outdoor_unpaired > 0) && (
-              <span className="text-amber-600 dark:text-amber-400">{data.sample_counts.indoor_unpaired} indoor + {data.sample_counts.outdoor_unpaired} outdoor unpaired (retained, not shown in ΔT)</span>
+              <span className="text-[#9a6b1f]">{data.sample_counts.indoor_unpaired} indoor + {data.sample_counts.outdoor_unpaired} outdoor unpaired (retained, not shown in ΔT)</span>
             )}
-            {data.truncated && <span className="text-amber-600 dark:text-amber-400">Range truncated at {data.row_limit} rows - narrow the window for full data</span>}
+            {data.truncated && <span className="text-[#9a6b1f]">Range truncated at {data.row_limit} rows - narrow the window for full data</span>}
             {data.decimated && (
-              <span className="text-amber-600 dark:text-amber-400">
+              <span className="text-[#9a6b1f]">
                 Chart decimated to {data.display_row_limit ?? 4000} display points (full {data.sample_counts.indoor + data.sample_counts.outdoor} samples fetched) - short excursions may flatten; Export CSV keeps every raw sample
               </span>
             )}
@@ -147,16 +151,16 @@ export default function HistoryView() {
 
         {data && data.door_events.length > 0 && (
           <div className="mt-4">
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Door events in range</h3>
-            <ul className="mt-2 grid gap-x-8 gap-y-1 text-sm text-zinc-600 sm:grid-cols-2 dark:text-zinc-400">
+            <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#5a6470]">Door events in range</h3>
+            <ul className="mt-2 grid gap-x-8 gap-y-1 text-sm font-semibold text-[#0f1923] sm:grid-cols-2">
               {data.door_events.slice(0, 12).map((e, i) => (
-                <li key={i} className="flex items-center justify-between gap-3 border-b border-zinc-100 py-1 dark:border-zinc-800">
+                <li key={i} className="flex items-center justify-between gap-3 border-b border-[#0f1923]/10 py-1">
                   <span className="font-mono text-xs">
                     {new Date(e.opened_at).toLocaleTimeString()} → {e.closed_at ? new Date(e.closed_at).toLocaleTimeString() : "open"}
                   </span>
-                  <span>
+                  <span className="text-xs uppercase tracking-[0.1em] text-[#5a6470]">
                     {e.duration_s === null ? "ongoing" : `${e.duration_s.toFixed(1)} s`}
-                    {(e.start_unknown || e.end_truncated) && <span className="ml-1 text-amber-600 dark:text-amber-400">partial</span>}
+                    {(e.start_unknown || e.end_truncated) && <span className="ml-1 text-[#ff4655]">partial</span>}
                   </span>
                 </li>
               ))}

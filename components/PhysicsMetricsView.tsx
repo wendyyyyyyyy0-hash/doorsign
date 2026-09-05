@@ -16,18 +16,18 @@ type Metrics = {
   notes: string[];
 };
 
-function num(value: number | string | null | undefined): number | null {
-  if (value === null || value === undefined) return null;
-  const n = Number(value);
-  return Number.isFinite(n) ? n : null;
-}
-
 type MetricsResponse = {
   ok: boolean;
   params: { baselineWindowS: number; recoveryHorizonS: number; recoveryFraction: number };
   event_count: number;
   metrics: Metrics[];
 };
+
+function num(value: number | string | null | undefined): number | null {
+  if (value === null || value === undefined) return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
 
 function fmtTime(iso: string): string {
   return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -66,12 +66,15 @@ export default function PhysicsMetricsView() {
 
   return (
     <section className="mt-4">
-      <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-zinc-900">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Physics metrics · latest closed door event</h2>
-        {error && <p className="mt-3 text-sm text-red-600 dark:text-red-400">Metrics API error: {error}</p>}
-        {!error && !data && <p className="mt-3 text-sm text-zinc-500">Loading metrics…</p>}
+      <div className="rounded-none border border-[#0f1923]/15 bg-white p-5 shadow-[0_1px_3px_rgba(15,25,35,0.08)]">
+        <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5a6470]">
+          <span className="inline-block h-3 w-1 bg-[#ff4655]" aria-hidden="true" />
+          Physics metrics · latest closed door event
+        </h2>
+        {error && <p className="mt-3 text-sm font-semibold text-[#b3212e]">Metrics API error: {error}</p>}
+        {!error && !data && <p className="mt-3 text-sm text-[#5a6470]">Loading metrics…</p>}
         {data && !latest && (
-          <p className="mt-3 text-sm text-zinc-500">No completed door event with computable metrics in the last 24 h.</p>
+          <p className="mt-3 text-sm text-[#5a6470]">No completed door event with computable metrics in the last 24 h.</p>
         )}
         {data && latest && (
           <>
@@ -81,17 +84,17 @@ export default function PhysicsMetricsView() {
               <Metric label="Peak |ΔT_in|" value={latestPeak === null ? "--" : `${latestPeak.toFixed(2)} °C`} />
               <Metric label="Thermal disturbance D_T" value={latestDT === null ? "--" : `${latestDT.toFixed(0)} °C·s`} />
             </div>
-            <div className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+            <div className="mt-3 text-sm font-semibold text-[#0f1923]">
               Recovery:{" "}
               {latest.recovery_reached
                 ? `${latestRecovery?.toFixed(1)} s to within ${Math.round((data.params.recoveryFraction ?? 0) * 100)}% of peak`
                 : "not reached inside the analysis window"}
             </div>
-            <div className="mt-1 text-xs text-zinc-500">
+            <div className="mt-1 text-xs font-semibold uppercase tracking-[0.1em] text-[#5a6470]">
               Event {fmtTime(latest.opened_at)}–{latest.closed_at ? fmtTime(latest.closed_at) : "?"} · baseline = mean of {latest.baseline_samples} pre-event samples ({data.params.baselineWindowS} s window) · D_T by trapezoidal integration over {latest.analysis_samples} samples, horizon {data.params.recoveryHorizonS} s · definitions in docs/PHYSICS_METRICS.md
             </div>
             {latest.notes.length > 0 && (
-              <div className="mt-2 text-xs text-amber-600 dark:text-amber-400">{latest.notes.join(" · ")}</div>
+              <div className="mt-2 text-xs font-semibold text-[#9a6b1f]">{latest.notes.join(" · ")}</div>
             )}
           </>
         )}
@@ -103,8 +106,8 @@ export default function PhysicsMetricsView() {
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="text-xs uppercase tracking-wide text-zinc-500">{label}</div>
-      <div className="mt-1 text-xl font-semibold">{value}</div>
+      <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#5a6470]">{label}</div>
+      <div className="mt-1 text-xl font-black text-[#0f1923]">{value}</div>
     </div>
   );
 }
